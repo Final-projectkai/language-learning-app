@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>Xin Chào — Learn Vietnamese Step by Step</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Xin Chào home">
+          <span class="brand-mark" aria-hidden="true">xin</span>
+          <span>xin chào<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="learn" aria-current="page">Home</button>
+          <button class="nav-link" data-view="lessons">Lessons</button>
+          <button class="nav-link" data-view="vocabulary">Vocabulary</button>
+          <button class="nav-link" data-view="flashcards">Flashcards</button>
+          <button class="nav-link" data-view="quiz">Quiz</button>
+          <button class="nav-link" data-view="phrases">Conversations</button>
+          <button class="nav-link" data-view="progress">Progress</button>
+        </nav>
+        <div class="streak-pill" aria-label="Daily practice streak">
+          <span aria-hidden="true">✦</span> <span id="streak-count">0 day streak</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" id="learn-view" aria-labelledby="welcome-title">
+          <div class="welcome-grid">
+            <div class="welcome-copy">
+              <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR FRIENDLY VIETNAMESE COMPANION</p>
+              <h1 id="welcome-title">Learn Vietnamese<br><em>Step by Step</em></h1>
+              <p class="welcome-description">Start with a friendly hello, learn words you can use every day, and build confidence one small lesson at a time.</p>
+              <button class="button button-dark" data-go="lessons-section">Explore beginner lessons <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="welcome-art" aria-label="Illustration of a sunny Vietnamese street">
+              <div class="sun"></div>
+              <div class="art-cloud cloud-one"></div>
+              <div class="art-cloud cloud-two"></div>
+              <div class="art-roof roof-back"></div>
+              <div class="art-building building-back"></div>
+              <div class="art-roof roof-front"></div>
+              <div class="art-building building-front"><span class="window"></span><span class="window"></span><span class="door"></span></div>
+              <div class="art-plant plant-one">✳</div>
+              <div class="art-plant plant-two">✿</div>
+              <div class="art-caption"><span>Xin chào!</span><small>hello, friend</small></div>
+            </div>
+          </div>
+
+          <section class="home-section" id="lessons-section" aria-labelledby="lessons-title">
+            <div class="section-heading">
+              <div><p class="eyebrow">A FRIENDLY PLACE TO START</p><h2 id="lessons-title">Beginner learning lessons</h2></div>
+              <span class="section-note">Short, useful, and beginner-friendly</span>
+            </div>
+            <div class="lesson-grid">
+              <article class="lesson-card">
+                <span class="lesson-number">01</span><span class="lesson-tag">LESSON 1 · GREETINGS</span>
+                <h3>Say hello & introduce yourself</h3><p>Learn a warm greeting and a few easy ways to meet someone.</p>
+                <button class="lesson-link" data-go="lesson-greetings">Start lesson <span aria-hidden="true">→</span></button>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-number">02</span><span class="lesson-tag">LESSON 2 · EVERYDAY WORDS</span>
+                <h3>Polite words that go a long way</h3><p>Practice saying yes, no, thank you, and excuse me.</p>
+                <button class="lesson-link" data-go="lesson-expressions">Practice expressions <span aria-hidden="true">→</span></button>
+              </article>
+              <article class="lesson-card">
+                <span class="lesson-number">03</span><span class="lesson-tag">LESSON 3 · FOOD</span>
+                <h3>Discover Vietnamese food</h3><p>Learn a few familiar foods you may see on a local menu.</p>
+                <button class="lesson-link" data-go="lesson-food">Start food lesson <span aria-hidden="true">→</span></button>
+              </article>
+            </div>
+          </section>
+
+          <section class="home-section vocabulary-section" id="vocabulary-section" aria-labelledby="vocabulary-title">
+            <div class="section-heading">
+              <div><p class="eyebrow">YOUR FIRST WORDS</p><h2 id="vocabulary-title">Everyday vocabulary</h2></div>
+              <button class="text-button" data-go="flashcards">Practice with flashcards <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="word-grid" id="word-list"></div>
+          </section>
+
+          <section class="home-section" aria-labelledby="practice-title">
+            <div class="section-heading">
+              <div><p class="eyebrow">LEARN BY DOING</p><h2 id="practice-title">Choose your next step</h2></div>
+            </div>
+            <div class="practice-grid">
+              <button class="practice-card" data-go="flashcards"><span class="practice-icon">▤</span><strong>Flashcards</strong><span>Flip through words and remember them at your own pace.</span><b>Practice now →</b></button>
+              <button class="practice-card" data-go="quiz"><span class="practice-icon quiz-color">✓</span><strong>Quick quiz</strong><span>Check what you know with a few friendly questions.</span><b>Take a quiz →</b></button>
+              <button class="practice-card" data-go="phrases"><span class="practice-icon phrase-color">“</span><strong>Basic conversations</strong><span>See how simple Vietnamese phrases fit into real moments.</span><b>Explore phrases →</b></button>
+            </div>
+          </section>
+
+          <section class="home-section dashboard-section" aria-labelledby="dashboard-title">
+            <div class="dashboard-card">
+              <div class="dashboard-main">
+                <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+                <h2 id="dashboard-title">Every little step counts.</h2>
+                <div class="progress-meter"><div class="meter-label"><span>Vocabulary learned</span><strong id="home-learned-label">0 of 12 words</strong></div><div class="meter-track"><span id="home-learned-meter"></span></div></div>
+                <button class="text-button" data-go="progress">View full progress <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="dashboard-stats">
+                <div><span class="stat-icon">✓</span><strong id="home-stat-learned">0</strong><span>words learned</span></div>
+                <div><span class="stat-icon">✦</span><strong id="home-stat-quizzes">0</strong><span>quizzes completed</span></div>
+                <div><span class="stat-icon">◎</span><strong id="home-stat-best">—</strong><span>best quiz score</span></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="lessons-view" aria-labelledby="lessons-page-title" hidden>
+          <div class="page-heading"><p class="eyebrow">YOUR BEGINNER COURSE</p><h1 id="lessons-page-title">Vietnamese lessons</h1><p>Learn a few useful words at a time. Every phrase includes an example you can use.</p></div>
+          <p class="pronunciation-note"><span aria-hidden="true">♪</span> Pronunciation guides are simple approximations. Vietnamese tone marks change how a word sounds.</p>
+          <div class="lesson-list" id="lesson-list"></div>
+        </section>
+
+        <section class="view" id="flashcards-view" aria-labelledby="flashcards-title" hidden>
+          <div class="page-heading"><p class="eyebrow">A FEW WORDS AT A TIME</p><h1 id="flashcards-title">Flashcards</h1><p>Think of the meaning, then flip the card to check.</p></div>
+          <div class="flashcard-area">
+            <p class="card-counter" id="card-counter"></p>
+            <button class="flashcard" id="flashcard" aria-label="Reveal answer" aria-expanded="false">
+              <span class="card-topline"><span>VIETNAMESE</span><span id="card-category"></span></span>
+              <span class="card-word" id="card-word"></span>
+              <span class="card-pronunciation" id="card-pronunciation" hidden></span>
+              <span class="card-meaning" id="card-meaning" hidden></span>
+              <span class="card-example" id="card-example" hidden>
+                <span class="card-example-label">EXAMPLE</span>
+                <strong id="card-example-sentence"></strong>
+                <span class="card-example-translation" id="card-example-translation"></span>
+              </span>
+              <span class="card-hint" id="card-hint">Tap to reveal the meaning, pronunciation, and an example</span>
+            </button>
+            <div class="flashcard-controls">
+              <button class="button button-soft" id="previous-card">← Previous</button>
+              <button class="button button-outline" id="mark-known">Mark as Learned ✓</button>
+              <button class="button button-soft" id="next-card">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="quiz-view" aria-labelledby="quiz-title" hidden>
+          <div class="page-heading"><p class="eyebrow">NO PRESSURE, JUST PRACTICE</p><h1 id="quiz-title">Quick quiz</h1><p>Translate English prompts into Vietnamese. Type your answer or choose from four options.</p></div>
+          <div class="quiz-panel" id="quiz-panel">
+            <div class="quiz-intro">
+              <span class="quiz-icon" aria-hidden="true">✦</span>
+              <h2>Ready for a quick check-in?</h2>
+              <p>Five friendly questions. Letter case and extra spaces don’t matter; Vietnamese accents do.</p>
+              <button class="button button-dark" id="start-quiz">Start a quiz <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="phrases-view" aria-labelledby="phrases-title" hidden>
+          <div class="page-heading"><p class="eyebrow">REAL WORDS FOR REAL MOMENTS</p><h1 id="phrases-title">Little conversations</h1><p>Try these simple exchanges for meeting someone new.</p></div>
+          <div class="conversation-list" id="conversation-list"></div>
+        </section>
+
+        <section class="view" id="progress-view" aria-labelledby="progress-title" hidden>
+          <div class="page-heading"><p class="eyebrow">LOOK HOW FAR YOU’VE COME</p><h1 id="progress-title">My progress</h1><p>Every word you practice is a step forward.</p></div>
+          <div class="progress-layout">
+            <div class="progress-card progress-main">
+              <div class="progress-card-heading"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>Steady progress, at your pace.</h2></div><span class="progress-flower" aria-hidden="true">✿</span></div>
+              <div class="progress-meter"><div class="meter-label"><span>Words learned</span><strong id="learned-label">0 of 12</strong></div><div class="meter-track"><span id="learned-meter"></span></div></div>
+              <p class="progress-note" id="progress-note">Practice a few flashcards to get started. You’ve got this!</p>
+            </div>
+            <div class="progress-stat"><span class="stat-icon">✓</span><strong id="stat-learned">0</strong><span>words learned</span></div>
+            <div class="progress-stat"><span class="stat-icon">✦</span><strong id="stat-quizzes">0</strong><span>quizzes completed</span></div>
+            <div class="progress-stat"><span class="stat-icon">◎</span><strong id="stat-best">—</strong><span>best quiz score</span></div>
+          </div>
+        </section>
+      </main>
+      <footer><span>Made for curious minds.</span><span>One word at a time <b>♥</b></span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
