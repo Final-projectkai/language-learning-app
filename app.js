@@ -113,6 +113,12 @@ let quizIndex = 0;
 let quizScore = 0;
 let quizAnswered = false;
 let toastTimer;
+let offlineTts = null;
+let offlineTtsPromise = null;
+let speechAudioContext = null;
+let activeAudioSource = null;
+let activeSpeechResolve = null;
+let speechRequestId = 0;
 let progress = loadProgress();
 
 function emptyProgress() {
@@ -312,22 +318,155 @@ function moveCard(direction) {
 }
 
 function speak(text) {
-  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-    showToast('Audio pronunciation is not supported in this browser.');
+  const nativeVoices = 'speechSynthesis' in window ? window.speechSynthesis.getVoices() : [];
+  const vietnameseVoice = nativeVoices.find((voice) => voice.lang && /^vi(?:-|$)/i.test(voice.lang));
+  if (vietnameseVoice && 'SpeechSynthesisUtterance' in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = vietnameseVoice;
+    utterance.lang = vietnameseVoice.lang;
+    utterance.rate = 0.82;
+    window.speechSynthesis.speak(utterance);
     return;
   }
-  const voices = window.speechSynthesis.getVoices();
-  const vietnameseVoice = voices.find((voice) => voice.lang && /^vi(?:-|$)/i.test(voice.lang));
-  if (!vietnameseVoice) {
-    showToast('No Vietnamese voice is available. Use the written pronunciation guide.');
+
+  if (!('AudioContext' in window || 'webkitAudioContext' in window)) {
+    showToast('Audio playback is not supported in this browser.');
     return;
   }
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.voice = vietnameseVoice;
-  utterance.lang = vietnameseVoice.lang;
-  utterance.rate = 0.82;
-  window.speechSynthesis.speak(utterance);
+
+  const requestId = ++speechRequestId;
+  if (activeAudioSource) {
+    activeAudioSource.onended = null;
+    activeAudioSource.stop();
+    activeAudioSource = null;
+  }
+  if (activeSpeechResolve) {
+    activeSpeechResolve();
+    activeSpeechResolve = null;
+  }
+  try {
+    const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+    if (!speechAudioContext) speechAudioContext = new AudioContextConstructor();
+    speechAudioContext.resume();
+  } catch (error) {
+    console.error('Could not start audio playback.', error);
+    showToast('Audio playback could not start in this browser.');
+    return;
+  }
+
+  showToast('Loading offline Vietnamese pronunciation…');
+  loadOfflineTts()
+    .then((engine) => new Promise((resolve, reject) => {
+      const chunks = [];
+      let totalSamples = 0;
+      const timeout = window.setTimeout(() => reject(new Error('Vietnamese speech synthesis timed out.')), 30000);
+      engine.synthesize(text, (samples) => {
+        if (requestId !== speechRequestId) {
+          if (!samples) {
+            window.clearTimeout(timeout);
+            resolve();
+          }
+          return;
+        }
+        try {
+          if (samples !== null && samples !== undefined) {
+            const chunk = new Float32Array(samples);
+            if (chunk.length) {
+              chunks.push(chunk);
+              totalSamples += chunk.length;
+            }
+            return;
+          }
+          window.clearTimeout(timeout);
+          if (!totalSamples) {
+            reject(new Error('Vietnamese speech synthesis returned no audio.'));
+            return;
+          }
+          const sampleRate = 22050;
+          const audioBuffer = speechAudioContext.createBuffer(1, totalSamples, sampleRate);
+          const channel = audioBuffer.getChannelData(0);
+          let offset = 0;
+          chunks.forEach((chunk) => {
+            channel.set(chunk, offset);
+            offset += chunk.length;
+          });
+          activeAudioSource = speechAudioContext.createBufferSource();
+          activeAudioSource.buffer = audioBuffer;
+          activeAudioSource.connect(speechAudioContext.destination);
+          activeAudioSource.onended = () => {
+            activeAudioSource = null;
+            activeSpeechResolve = null;
+            resolve();
+          };
+          activeSpeechResolve = resolve;
+          activeAudioSource.start();
+          showToast('Playing offline Vietnamese voice.');
+        } catch (error) {
+          window.clearTimeout(timeout);
+          reject(error);
+        }
+      });
+    }))
+    .catch((error) => {
+      console.error('Offline Vietnamese voice could not play.', error);
+      if (requestId === speechRequestId) {
+        showToast('Offline voice could not load. Open the app using the local server in README.md.');
+      }
+    });
+}
+
+function loadOfflineTts() {
+  if (offlineTts) return Promise.resolve(offlineTts);
+  if (offlineTtsPromise) return offlineTtsPromise;
+
+  offlineTtsPromise = new Promise((resolve, reject) => {
+    if (typeof eSpeakNG !== 'function') {
+      reject(new Error('The offline Vietnamese voice engine is unavailable.'));
+      return;
+    }
+
+    let settled = false;
+    const finish = (error, engine) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      if (error) reject(error);
+      else {
+        offlineTts = engine;
+        resolve(engine);
+      }
+    };
+    const timeout = window.setTimeout(() => finish(new Error('Vietnamese voice engine initialization timed out.')), 25000);
+
+    try {
+      const engine = new eSpeakNG('vendor/espeakng/espeakng.worker.js', () => {
+        engine.list_voices((voices) => {
+          const vietnameseVoice = voices.find((voice) => voice.identifier === 'aav/vi');
+          if (!vietnameseVoice) {
+            finish(new Error('The offline engine does not contain its Vietnamese voice data.'));
+            return;
+          }
+          engine.set_voice(vietnameseVoice.identifier, (result) => {
+            if (result !== 0) {
+              finish(new Error(`Could not select the Vietnamese voice (${result}).`));
+              return;
+            }
+            engine.set_rate(145, () => finish(null, engine));
+          });
+        });
+      });
+      engine.worker.addEventListener('error', (event) => {
+        finish(new Error(event.message || 'The offline Vietnamese voice worker failed.'));
+      }, { once: true });
+    } catch (error) {
+      finish(error);
+    }
+  }).catch((error) => {
+    offlineTtsPromise = null;
+    throw error;
+  });
+  return offlineTtsPromise;
 }
 
 function startQuiz() {
