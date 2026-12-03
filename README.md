@@ -14,9 +14,9 @@ This is an early project folder. The specific requirements and design have not b
 
 ## Vietnamese learning app
 
-The current implementation is a beginner-friendly web app for learning Vietnamese. It includes everyday vocabulary with English meanings and pronunciation hints, Vietnamese speech audio, flashcards, five-question quizzes with typed or multiple-choice answers, short conversations, and progress saved in the browser.
+The current implementation is a beginner-friendly web app for learning Vietnamese. It includes 14 themed lessons, 89 vocabulary flashcards, ten-question quizzes with typed or multiple-choice answers, Vietnamese speech audio, short conversations, and progress saved in the browser.
 
-The Lessons view covers greetings, introductions, numbers one through ten, food, family, and everyday expressions. Each vocabulary item includes its English meaning, an approximate pronunciation guide, and an example sentence. Quiz answers ignore letter case and extra whitespace while preserving Vietnamese accents.
+The Lessons view covers greetings, introductions, numbers, food, family, everyday expressions, colors, days, weather, places, transportation, shopping, actions, and feelings. Each vocabulary item includes its English meaning, an approximate pronunciation guide, and an example sentence. Quiz answers ignore letter case and extra whitespace while preserving Vietnamese accents.
 
 ### Run locally
 

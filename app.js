@@ -48,7 +48,12 @@ const lessons = [
     words: [
       { vietnamese: 'Cơm', english: 'Rice / a meal', pronunciation: 'kuhm', exampleVi: 'Tôi ăn cơm.', exampleEn: 'I eat rice.' },
       { vietnamese: 'Phở', english: 'Vietnamese noodle soup', pronunciation: 'fuh', exampleVi: 'Tôi thích ăn phở.', exampleEn: 'I like eating phở.' },
-      { vietnamese: 'Bánh mì', english: 'Vietnamese baguette sandwich', pronunciation: 'bahn mee', exampleVi: 'Tôi ăn bánh mì.', exampleEn: 'I eat bánh mì.' }
+      { vietnamese: 'Bánh mì', english: 'Vietnamese baguette sandwich', pronunciation: 'bahn mee', exampleVi: 'Tôi ăn bánh mì.', exampleEn: 'I eat bánh mì.' },
+      { vietnamese: 'Rau', english: 'Vegetables', pronunciation: 'row', exampleVi: 'Tôi ăn rau.', exampleEn: 'I eat vegetables.' },
+      { vietnamese: 'Gà', english: 'Chicken', pronunciation: 'gah', exampleVi: 'Tôi thích ăn gà.', exampleEn: 'I like eating chicken.' },
+      { vietnamese: 'Cá', english: 'Fish', pronunciation: 'kah', exampleVi: 'Tôi ăn cá.', exampleEn: 'I eat fish.' },
+      { vietnamese: 'Trà', english: 'Tea', pronunciation: 'chah', exampleVi: 'Tôi uống trà.', exampleEn: 'I drink tea.' },
+      { vietnamese: 'Sữa', english: 'Milk', pronunciation: 'suh-uh', exampleVi: 'Tôi uống sữa.', exampleEn: 'I drink milk.' }
     ]
   },
   {
@@ -66,6 +71,98 @@ const lessons = [
       { vietnamese: 'Cảm ơn', english: 'Thank you', pronunciation: 'kahm uhn', exampleVi: 'Cảm ơn bạn đã giúp tôi.', exampleEn: 'Thank you for helping me.' },
       { vietnamese: 'Xin lỗi', english: 'Sorry / excuse me', pronunciation: 'sin loy', exampleVi: 'Xin lỗi, tôi đến muộn.', exampleEn: 'Sorry, I am late.' },
       { vietnamese: 'Không sao', english: 'It’s okay / no problem', pronunciation: 'khawng sow', exampleVi: 'Không sao, tôi có thời gian.', exampleEn: 'No problem, I have time.' }
+    ]
+  },
+  {
+    id: 'colors', title: 'Colors', description: 'Name a few colors you might see around you.',
+    words: [
+      { vietnamese: 'Đỏ', english: 'Red', pronunciation: 'daw', exampleVi: 'Áo này màu đỏ.', exampleEn: 'This shirt is red.' },
+      { vietnamese: 'Xanh lá cây', english: 'Green', pronunciation: 'sang lah kay', exampleVi: 'Cây có lá màu xanh lá cây.', exampleEn: 'The tree has green leaves.' },
+      { vietnamese: 'Xanh dương', english: 'Blue', pronunciation: 'sang zuong', exampleVi: 'Bầu trời màu xanh dương.', exampleEn: 'The sky is blue.' },
+      { vietnamese: 'Vàng', english: 'Yellow', pronunciation: 'vahng', exampleVi: 'Quả chuối màu vàng.', exampleEn: 'The banana is yellow.' },
+      { vietnamese: 'Trắng', english: 'White', pronunciation: 'trahng', exampleVi: 'Con mèo màu trắng.', exampleEn: 'The cat is white.' },
+      { vietnamese: 'Đen', english: 'Black', pronunciation: 'den', exampleVi: 'Con chó màu đen.', exampleEn: 'The dog is black.' }
+    ]
+  },
+  {
+    id: 'days', title: 'Days of the week', description: 'Learn the Vietnamese names for the days, starting with Monday.',
+    words: [
+      { vietnamese: 'Thứ Hai', english: 'Monday', pronunciation: 'too high', exampleVi: 'Hôm nay là thứ Hai.', exampleEn: 'Today is Monday.' },
+      { vietnamese: 'Thứ Ba', english: 'Tuesday', pronunciation: 'too bah', exampleVi: 'Hôm nay là thứ Ba.', exampleEn: 'Today is Tuesday.' },
+      { vietnamese: 'Thứ Tư', english: 'Wednesday', pronunciation: 'too tuh', exampleVi: 'Hôm nay là thứ Tư.', exampleEn: 'Today is Wednesday.' },
+      { vietnamese: 'Thứ Năm', english: 'Thursday', pronunciation: 'too nahm', exampleVi: 'Hôm nay là thứ Năm.', exampleEn: 'Today is Thursday.' },
+      { vietnamese: 'Thứ Sáu', english: 'Friday', pronunciation: 'too sow', exampleVi: 'Hôm nay là thứ Sáu.', exampleEn: 'Today is Friday.' },
+      { vietnamese: 'Thứ Bảy', english: 'Saturday', pronunciation: 'too buy', exampleVi: 'Hôm nay là thứ Bảy.', exampleEn: 'Today is Saturday.' },
+      { vietnamese: 'Chủ nhật', english: 'Sunday', pronunciation: 'choo nyuht', exampleVi: 'Hôm nay là Chủ nhật.', exampleEn: 'Today is Sunday.' }
+    ]
+  },
+  {
+    id: 'weather', title: 'Weather', description: 'Talk about sunshine, rain, and how the day feels.',
+    words: [
+      { vietnamese: 'Trời nắng', english: 'It is sunny', pronunciation: 'choy nahng', exampleVi: 'Hôm nay trời nắng.', exampleEn: 'It is sunny today.' },
+      { vietnamese: 'Trời mưa', english: 'It is raining', pronunciation: 'choy moo-uh', exampleVi: 'Hôm nay trời mưa.', exampleEn: 'It is raining today.' },
+      { vietnamese: 'Nóng', english: 'Hot', pronunciation: 'nawng', exampleVi: 'Hôm nay trời nóng.', exampleEn: 'It is hot today.' },
+      { vietnamese: 'Lạnh', english: 'Cold', pronunciation: 'lahng', exampleVi: 'Hôm nay trời lạnh.', exampleEn: 'It is cold today.' },
+      { vietnamese: 'Mát', english: 'Cool (temperature)', pronunciation: 'maht', exampleVi: 'Buổi tối trời mát.', exampleEn: 'It is cool in the evening.' },
+      { vietnamese: 'Thời tiết', english: 'Weather', pronunciation: 'toy tee-uht', exampleVi: 'Thời tiết hôm nay đẹp.', exampleEn: 'The weather is nice today.' }
+    ]
+  },
+  {
+    id: 'places', title: 'Places and directions', description: 'Find everyday places and understand simple directions.',
+    words: [
+      { vietnamese: 'Trường học', english: 'School', pronunciation: 'choong hawk', exampleVi: 'Trường học ở gần đây.', exampleEn: 'The school is nearby.' },
+      { vietnamese: 'Bệnh viện', english: 'Hospital', pronunciation: 'ben vee-un', exampleVi: 'Bệnh viện ở gần đây.', exampleEn: 'The hospital is nearby.' },
+      { vietnamese: 'Chợ', english: 'Market', pronunciation: 'chuh', exampleVi: 'Tôi đi đến chợ.', exampleEn: 'I go to the market.' },
+      { vietnamese: 'Nhà ga', english: 'Train station', pronunciation: 'nya gah', exampleVi: 'Nhà ga ở bên trái.', exampleEn: 'The train station is on the left.' },
+      { vietnamese: 'Nhà vệ sinh', english: 'Restroom', pronunciation: 'nya veh sing', exampleVi: 'Nhà vệ sinh ở đâu?', exampleEn: 'Where is the restroom?' },
+      { vietnamese: 'Bên trái', english: 'On the left', pronunciation: 'ben chai', exampleVi: 'Quán cà phê ở bên trái.', exampleEn: 'The café is on the left.' },
+      { vietnamese: 'Bên phải', english: 'On the right', pronunciation: 'ben fy', exampleVi: 'Nhà ga ở bên phải.', exampleEn: 'The train station is on the right.' }
+    ]
+  },
+  {
+    id: 'transport', title: 'Getting around', description: 'Learn common ways to travel around town.',
+    words: [
+      { vietnamese: 'Xe buýt', english: 'Bus', pronunciation: 'seh bweet', exampleVi: 'Tôi đi xe buýt đến trường.', exampleEn: 'I take the bus to school.' },
+      { vietnamese: 'Xe máy', english: 'Motorbike', pronunciation: 'seh my', exampleVi: 'Anh ấy đi xe máy.', exampleEn: 'He goes by motorbike.' },
+      { vietnamese: 'Xe đạp', english: 'Bicycle', pronunciation: 'seh dap', exampleVi: 'Tôi đi xe đạp.', exampleEn: 'I ride a bicycle.' },
+      { vietnamese: 'Taxi', english: 'Taxi', pronunciation: 'tak-see', exampleVi: 'Tôi đi taxi đến sân bay.', exampleEn: 'I take a taxi to the airport.' },
+      { vietnamese: 'Sân bay', english: 'Airport', pronunciation: 'suhn buy', exampleVi: 'Sân bay ở đâu?', exampleEn: 'Where is the airport?' },
+      { vietnamese: 'Đi bộ', english: 'Walk / go on foot', pronunciation: 'dee boh', exampleVi: 'Tôi đi bộ đến chợ.', exampleEn: 'I walk to the market.' }
+    ]
+  },
+  {
+    id: 'shopping', title: 'Shopping', description: 'Use a few useful words when looking at things in a shop or market.',
+    words: [
+      { vietnamese: 'Cái này', english: 'This one', pronunciation: 'guy nai', exampleVi: 'Cái này đẹp.', exampleEn: 'This one is pretty.' },
+      { vietnamese: 'Giá', english: 'Price', pronunciation: 'zah', exampleVi: 'Giá bao nhiêu?', exampleEn: 'How much is it?' },
+      { vietnamese: 'Tiền', english: 'Money', pronunciation: 'tee-un', exampleVi: 'Tôi có tiền.', exampleEn: 'I have money.' },
+      { vietnamese: 'Rẻ', english: 'Cheap / inexpensive', pronunciation: 'zeh', exampleVi: 'Cái áo này rẻ.', exampleEn: 'This shirt is inexpensive.' },
+      { vietnamese: 'Đắt', english: 'Expensive', pronunciation: 'daht', exampleVi: 'Cái túi này đắt.', exampleEn: 'This bag is expensive.' },
+      { vietnamese: 'Làm ơn', english: 'Please', pronunciation: 'lam uhn', exampleVi: 'Làm ơn, giúp tôi.', exampleEn: 'Please help me.' },
+      { vietnamese: 'Tôi muốn', english: 'I want / I would like', pronunciation: 'toy moon', exampleVi: 'Tôi muốn mua cái này.', exampleEn: 'I would like to buy this.' }
+    ]
+  },
+  {
+    id: 'actions', title: 'Everyday actions', description: 'Practice simple verbs for things you do every day.',
+    words: [
+      { vietnamese: 'Ăn', english: 'Eat', pronunciation: 'uhn', exampleVi: 'Tôi ăn cơm.', exampleEn: 'I eat rice.' },
+      { vietnamese: 'Uống', english: 'Drink', pronunciation: 'oong', exampleVi: 'Tôi uống nước.', exampleEn: 'I drink water.' },
+      { vietnamese: 'Đi', english: 'Go', pronunciation: 'dee', exampleVi: 'Tôi đi học.', exampleEn: 'I go to school.' },
+      { vietnamese: 'Học', english: 'Study / learn', pronunciation: 'hawk', exampleVi: 'Tôi học tiếng Việt.', exampleEn: 'I study Vietnamese.' },
+      { vietnamese: 'Nghe', english: 'Listen', pronunciation: 'ngheh', exampleVi: 'Tôi nghe nhạc.', exampleEn: 'I listen to music.' },
+      { vietnamese: 'Nói', english: 'Speak / say', pronunciation: 'noy', exampleVi: 'Tôi nói tiếng Việt.', exampleEn: 'I speak Vietnamese.' }
+    ]
+  },
+  {
+    id: 'feelings', title: 'Feelings and needs', description: 'Say how you feel and what you need.',
+    words: [
+      { vietnamese: 'Vui', english: 'Happy', pronunciation: 'voo-ee', exampleVi: 'Hôm nay tôi vui.', exampleEn: 'I am happy today.' },
+      { vietnamese: 'Buồn', english: 'Sad', pronunciation: 'boon', exampleVi: 'Hôm nay tôi hơi buồn.', exampleEn: 'I am a little sad today.' },
+      { vietnamese: 'Mệt', english: 'Tired', pronunciation: 'meht', exampleVi: 'Tôi hơi mệt.', exampleEn: 'I am a little tired.' },
+      { vietnamese: 'Khỏe', english: 'Well / healthy', pronunciation: 'khweh', exampleVi: 'Hôm nay bạn khỏe không?', exampleEn: 'Are you well today?' },
+      { vietnamese: 'Bận', english: 'Busy', pronunciation: 'buhn', exampleVi: 'Hôm nay tôi bận.', exampleEn: 'I am busy today.' },
+      { vietnamese: 'Đói', english: 'Hungry', pronunciation: 'doy', exampleVi: 'Tôi đói rồi.', exampleEn: 'I am hungry now.' },
+      { vietnamese: 'Khát', english: 'Thirsty', pronunciation: 'khaht', exampleVi: 'Tôi khát nước.', exampleEn: 'I am thirsty.' }
     ]
   }
 ];
@@ -106,7 +203,8 @@ const conversations = [
 ];
 
 const STORAGE_KEY = 'xin-chao-progress-v1';
-const defaultProgress = { known: [], quizzes: 0, bestScore: null, streak: 0, lastPractice: null };
+const QUIZ_LENGTH = 10;
+const defaultProgress = { known: [], quizzes: 0, bestScore: null, bestScoreLength: QUIZ_LENGTH, streak: 0, lastPractice: null };
 let cardIndex = 0;
 let quizQuestions = [];
 let quizIndex = 0;
@@ -131,12 +229,19 @@ function loadProgress() {
       showToast('Saved progress was invalid and has been reset.');
       return emptyProgress();
     }
+    const savedQuizLength = Number.isInteger(saved.bestScoreLength) && saved.bestScoreLength > 0 && saved.bestScoreLength <= QUIZ_LENGTH
+      ? saved.bestScoreLength
+      : 5;
+    const savedBestScore = Number.isInteger(saved.bestScore) && saved.bestScore >= 0 && saved.bestScore <= savedQuizLength
+      ? saved.bestScore
+      : null;
     return {
       known: Array.isArray(saved.known)
         ? [...new Set(saved.known.filter((index) => Number.isInteger(index) && index >= 0 && index < vocabulary.length))]
         : [],
       quizzes: Number.isSafeInteger(saved.quizzes) && saved.quizzes >= 0 ? saved.quizzes : 0,
-      bestScore: Number.isInteger(saved.bestScore) && saved.bestScore >= 0 && saved.bestScore <= 5 ? saved.bestScore : null,
+      bestScore: savedBestScore === null ? null : Math.round(savedBestScore * QUIZ_LENGTH / savedQuizLength),
+      bestScoreLength: QUIZ_LENGTH,
       streak: Number.isSafeInteger(saved.streak) && saved.streak >= 0 ? saved.streak : 0,
       lastPractice: isDateKey(saved.lastPractice) ? saved.lastPractice : null
     };
@@ -189,13 +294,16 @@ function showToast(message) {
 }
 
 function renderVocabulary() {
-  const list = document.querySelector('#word-list');
-  list.innerHTML = vocabulary.slice(0, 8).map((word, index) => `
+  const renderCards = (items) => items.map(({ word, index }) => `
     <article class="word-card">
       <div class="word-card-top"><span class="category">${word.category}</span><button class="sound-button" data-speak="${index}" aria-label="Hear ${word.vietnamese}">▶</button></div>
       <h3>${word.vietnamese}</h3><p>${word.english}</p><p class="pronunciation">Sounds like: ${word.pronunciation}</p>
     </article>
   `).join('');
+  const allWords = vocabulary.map((word, index) => ({ word, index }));
+  document.querySelector('#word-list').innerHTML = renderCards(allWords.slice(0, 8));
+  document.querySelector('#all-word-list').innerHTML = renderCards(allWords);
+  document.querySelector('#vocabulary-count').textContent = `${vocabulary.length} words`;
 }
 
 function renderLessons() {
@@ -241,12 +349,12 @@ function updateProgress() {
   document.querySelector('#home-learned-meter').style.width = `${percent}%`;
   document.querySelector('#home-stat-learned').textContent = learned;
   document.querySelector('#home-stat-quizzes').textContent = progress.quizzes;
-  document.querySelector('#home-stat-best').textContent = progress.bestScore === null ? '—' : `${progress.bestScore}/5`;
+  document.querySelector('#home-stat-best').textContent = progress.bestScore === null ? '—' : `${progress.bestScore}/${QUIZ_LENGTH}`;
   document.querySelector('#learned-label').textContent = `${learned} of ${vocabulary.length}`;
   document.querySelector('#learned-meter').style.width = `${percent}%`;
   document.querySelector('#stat-learned').textContent = learned;
   document.querySelector('#stat-quizzes').textContent = progress.quizzes;
-  document.querySelector('#stat-best').textContent = progress.bestScore === null ? '—' : `${progress.bestScore}/5`;
+  document.querySelector('#stat-best').textContent = progress.bestScore === null ? '—' : `${progress.bestScore}/${QUIZ_LENGTH}`;
   const streakLabel = progress.streak === 0 ? 'Start a streak' : progress.streak === 1 ? '1 day streak' : `${progress.streak}-day streak`;
   document.querySelector('#streak-count').textContent = streakLabel;
   const note = learned === vocabulary.length
@@ -259,7 +367,7 @@ function updateProgress() {
 
 function showView(name) {
   const lessonId = name.startsWith('lesson-') ? name.slice('lesson-'.length) : null;
-  const viewName = name === 'vocabulary' || name === 'lessons-section' ? 'learn' : lessonId ? 'lessons' : name;
+  const viewName = name === 'lessons-section' ? 'learn' : lessonId ? 'lessons' : name;
   const navName = name === 'lessons-section' ? 'learn' : lessonId ? 'lessons' : name;
   document.querySelectorAll('.view').forEach((view) => {
     const active = view.id === `${viewName}-view`;
@@ -272,8 +380,7 @@ function showView(name) {
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  const targetId = name === 'vocabulary' ? 'vocabulary-section'
-    : name === 'lessons-section' ? 'lessons-section'
+  const targetId = name === 'lessons-section' ? 'lessons-section'
       : lessonId ? `topic-${lessonId}` : null;
   if (targetId) {
     document.querySelector(`#${targetId}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -369,7 +476,7 @@ function speak(text) {
 }
 
 function startQuiz() {
-  quizQuestions = shuffle([...vocabulary.keys()]).slice(0, 5);
+  quizQuestions = shuffle([...vocabulary.keys()]).slice(0, Math.min(QUIZ_LENGTH, vocabulary.length));
   quizIndex = 0;
   quizScore = 0;
   renderQuizQuestion();
@@ -447,20 +554,22 @@ function answerQuiz(answer) {
 function finishQuiz() {
   progress.quizzes += 1;
   progress.bestScore = progress.bestScore === null ? quizScore : Math.max(progress.bestScore, quizScore);
+  progress.bestScoreLength = QUIZ_LENGTH;
   practiceToday();
+  const totalQuestions = quizQuestions.length;
   document.querySelector('#quiz-panel').innerHTML = `
-    <div class="quiz-result"><span class="quiz-icon" aria-hidden="true">✦</span><h2>${quizScore === 5 ? 'Perfect score!' : 'Quiz complete!'}</h2>
-      <p>You got <strong>${quizScore} out of 5</strong> correct. ${quizScore >= 4 ? 'Wonderful work!' : 'A little more practice and you’ll get there.'}</p>
+    <div class="quiz-result"><span class="quiz-icon" aria-hidden="true">✦</span><h2>${quizScore === totalQuestions ? 'Perfect score!' : 'Quiz complete!'}</h2>
+      <p>You got <strong>${quizScore} out of ${totalQuestions}</strong> correct. ${quizScore >= Math.ceil(totalQuestions * 0.8) ? 'Wonderful work!' : 'A little more practice and you’ll get there.'}</p>
       <button class="button button-dark" id="start-quiz">Try another quiz <span aria-hidden="true">↗</span></button>
     </div>`;
 }
 
 document.querySelectorAll('.nav-link').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
 document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.go)));
-document.querySelector('#word-list').addEventListener('click', (event) => {
+['#word-list', '#all-word-list'].forEach((selector) => document.querySelector(selector).addEventListener('click', (event) => {
   const button = event.target.closest('[data-speak]');
   if (button) speak(vocabulary[Number(button.dataset.speak)].vietnamese);
-});
+}));
 document.querySelector('#conversation-list').addEventListener('click', (event) => {
   const button = event.target.closest('[data-speak-text]');
   if (button) speak(button.dataset.speakText);

@@ -55,7 +55,7 @@
           <section class="home-section" id="lessons-section" aria-labelledby="lessons-title">
             <div class="section-heading">
               <div><p class="eyebrow">A FRIENDLY PLACE TO START</p><h2 id="lessons-title">Beginner learning lessons</h2></div>
-              <span class="section-note">Short, useful, and beginner-friendly</span>
+              <button class="text-button" data-go="lessons">Browse all 14 lessons <span aria-hidden="true">→</span></button>
             </div>
             <div class="lesson-grid">
               <article class="lesson-card">
@@ -79,7 +79,7 @@
           <section class="home-section vocabulary-section" id="vocabulary-section" aria-labelledby="vocabulary-title">
             <div class="section-heading">
               <div><p class="eyebrow">YOUR FIRST WORDS</p><h2 id="vocabulary-title">Everyday vocabulary</h2></div>
-              <button class="text-button" data-go="flashcards">Practice with flashcards <span aria-hidden="true">→</span></button>
+              <button class="text-button" data-go="vocabulary">Browse all 89 words <span aria-hidden="true">→</span></button>
             </div>
             <div class="word-grid" id="word-list"></div>
           </section>
@@ -100,7 +100,7 @@
               <div class="dashboard-main">
                 <p class="eyebrow">YOUR LEARNING JOURNEY</p>
                 <h2 id="dashboard-title">Every little step counts.</h2>
-                <div class="progress-meter"><div class="meter-label"><span>Vocabulary learned</span><strong id="home-learned-label">0 of 12 words</strong></div><div class="meter-track"><span id="home-learned-meter"></span></div></div>
+                <div class="progress-meter"><div class="meter-label"><span>Vocabulary learned</span><strong id="home-learned-label">0 words</strong></div><div class="meter-track"><span id="home-learned-meter"></span></div></div>
                 <button class="text-button" data-go="progress">View full progress <span aria-hidden="true">→</span></button>
               </div>
               <div class="dashboard-stats">
@@ -110,6 +110,12 @@
               </div>
             </div>
           </section>
+        </section>
+
+        <section class="view" id="vocabulary-view" aria-labelledby="vocabulary-page-title" hidden>
+          <div class="page-heading"><p class="eyebrow">YOUR GROWING WORD BANK</p><h1 id="vocabulary-page-title">Vietnamese vocabulary</h1><p id="vocabulary-count">0 words</p></div>
+          <p class="pronunciation-note"><span aria-hidden="true">♪</span> Each word includes its meaning and a simple pronunciation guide. Tap the speaker to hear it.</p>
+          <div class="word-grid" id="all-word-list"></div>
         </section>
 
         <section class="view" id="lessons-view" aria-labelledby="lessons-page-title" hidden>
@@ -148,7 +154,7 @@
             <div class="quiz-intro">
               <span class="quiz-icon" aria-hidden="true">✦</span>
               <h2>Ready for a quick check-in?</h2>
-              <p>Five friendly questions. Letter case and extra spaces don’t matter; Vietnamese accents do.</p>
+              <p>Ten friendly questions from the full vocabulary. Letter case and extra spaces don’t matter; Vietnamese accents do.</p>
               <button class="button button-dark" id="start-quiz">Start a quiz <span aria-hidden="true">→</span></button>
             </div>
           </div>
@@ -164,7 +170,7 @@
           <div class="progress-layout">
             <div class="progress-card progress-main">
               <div class="progress-card-heading"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>Steady progress, at your pace.</h2></div><span class="progress-flower" aria-hidden="true">✿</span></div>
-              <div class="progress-meter"><div class="meter-label"><span>Words learned</span><strong id="learned-label">0 of 12</strong></div><div class="meter-track"><span id="learned-meter"></span></div></div>
+              <div class="progress-meter"><div class="meter-label"><span>Words learned</span><strong id="learned-label">0 words</strong></div><div class="meter-track"><span id="learned-meter"></span></div></div>
               <p class="progress-note" id="progress-note">Practice a few flashcards to get started. You’ve got this!</p>
             </div>
             <div class="progress-stat"><span class="stat-icon">✓</span><strong id="stat-learned">0</strong><span>words learned</span></div>
