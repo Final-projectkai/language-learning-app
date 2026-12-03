@@ -310,6 +310,55 @@ const conversations = [
       { speaker: 'Linh', vi: 'Chúng ta đi uống cà phê nhé?', pronunciation: 'choong tah dee oong kah feh nyeh?', en: 'Shall we go for coffee?' },
       { speaker: 'Alex', vi: 'Được. Hẹn gặp bạn ngày mai!', pronunciation: 'duhk. hen gap ban ngai my!', en: 'Sure. See you tomorrow!' }
     ]
+  },
+  {
+    title: 'At the market', setting: 'Choosing what to buy',
+    lines: [
+      { speaker: 'Linh', vi: 'Xin chào, bạn muốn mua gì?', pronunciation: 'sin chow, ban moon moo-uh zee?', en: 'Hello, what would you like to buy?' },
+      { speaker: 'Alex', vi: 'Cái này bao nhiêu tiền?', pronunciation: 'guy nai bow nyew tee-un?', en: 'How much is this?' },
+      { speaker: 'Linh', vi: 'Một trăm nghìn đồng.', pronunciation: 'moht chahm ngeen dong.', en: 'One hundred thousand dong.' },
+      { speaker: 'Alex', vi: 'Cái kia rẻ hơn không?', pronunciation: 'guy kee-uh zeh huhn khawng?', en: 'Is that one cheaper?' },
+      { speaker: 'Linh', vi: 'Vâng, cái kia rẻ hơn.', pronunciation: 'vuhng, guy kee-uh zeh huhn.', en: 'Yes, that one is cheaper.' },
+      { speaker: 'Alex', vi: 'Được, tôi lấy cái kia. Cảm ơn!', pronunciation: 'duhk, toy lay guy kee-uh. kahm uhn!', en: 'Okay, I will take that one. Thank you!' }
+    ]
+  },
+  {
+    title: 'At the airport', setting: 'Finding the check-in desk',
+    lines: [
+      { speaker: 'Alex', vi: 'Xin lỗi, quầy làm thủ tục ở đâu?', pronunciation: 'sin loy, kway lam thoo took uh dow?', en: 'Excuse me, where is the check-in desk?' },
+      { speaker: 'Linh', vi: 'Ở phía trước, bên phải.', pronunciation: 'uh fee-uh chuok, ben fy.', en: 'It is ahead, on the right.' },
+      { speaker: 'Alex', vi: 'Cảm ơn. Đây là hộ chiếu và vé của tôi.', pronunciation: 'kahm uhn. day lah hoh chee-u vah veh kuh toy.', en: 'Thank you. Here are my passport and ticket.' },
+      { speaker: 'Linh', vi: 'Được rồi. Chúc bạn đi vui vẻ!', pronunciation: 'duhk roy. chook ban dee voo-ee veh!', en: 'All right. Have a nice trip!' }
+    ]
+  },
+  {
+    title: 'Taking a taxi', setting: 'Getting to the airport',
+    lines: [
+      { speaker: 'Alex', vi: 'Bạn có thể đưa tôi đến sân bay không?', pronunciation: 'ban gaw teh doo-uh toy den suhn buy khawng?', en: 'Can you take me to the airport?' },
+      { speaker: 'Linh', vi: 'Được. Mời bạn lên xe.', pronunciation: 'duhk. muh-ee ban len seh.', en: 'Sure. Please get in.' },
+      { speaker: 'Alex', vi: 'Đi mất bao lâu?', pronunciation: 'dee maht bow low?', en: 'How long will it take?' },
+      { speaker: 'Linh', vi: 'Khoảng ba mươi phút.', pronunciation: 'khwahng bah moo-ee foot.', en: 'About thirty minutes.' },
+      { speaker: 'Alex', vi: 'Cảm ơn bạn.', pronunciation: 'kahm uhn ban.', en: 'Thank you.' }
+    ]
+  },
+  {
+    title: 'Talking about the weather', setting: 'Making friendly conversation',
+    lines: [
+      { speaker: 'Linh', vi: 'Hôm nay trời nắng.', pronunciation: 'hohm nai choy nahng.', en: 'It is sunny today.' },
+      { speaker: 'Alex', vi: 'Vâng, nhưng trời hơi nóng.', pronunciation: 'vuhng, nyung choy huh-ee nawng.', en: 'Yes, but it is a little hot.' },
+      { speaker: 'Linh', vi: 'Bạn muốn uống nước không?', pronunciation: 'ban moon oong nuh-uhk khawng?', en: 'Would you like some water?' },
+      { speaker: 'Alex', vi: 'Vâng, cảm ơn.', pronunciation: 'vuhng, kahm uhn.', en: 'Yes, thank you.' }
+    ]
+  },
+  {
+    title: 'Visiting a friend', setting: 'At someone’s home',
+    lines: [
+      { speaker: 'Alex', vi: 'Xin chào, tôi đến thăm bạn.', pronunciation: 'sin chow, toy den thahm ban.', en: 'Hello, I came to visit you.' },
+      { speaker: 'Linh', vi: 'Mời bạn vào nhà.', pronunciation: 'muh-ee ban vah-oh nya.', en: 'Please come inside.' },
+      { speaker: 'Alex', vi: 'Nhà bạn đẹp quá!', pronunciation: 'nya ban dep kwah!', en: 'Your home is so nice!' },
+      { speaker: 'Linh', vi: 'Cảm ơn. Mời bạn ngồi.', pronunciation: 'kahm uhn. muh-ee ban ngoy.', en: 'Thank you. Please have a seat.' },
+      { speaker: 'Alex', vi: 'Được. Cảm ơn bạn.', pronunciation: 'duhk. kahm uhn ban.', en: 'Okay. Thank you.' }
+    ]
   }
 ];
 
