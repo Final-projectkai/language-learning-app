@@ -164,6 +164,69 @@ const lessons = [
       { vietnamese: 'Đói', english: 'Hungry', pronunciation: 'doy', exampleVi: 'Tôi đói rồi.', exampleEn: 'I am hungry now.' },
       { vietnamese: 'Khát', english: 'Thirsty', pronunciation: 'khaht', exampleVi: 'Tôi khát nước.', exampleEn: 'I am thirsty.' }
     ]
+  },
+  {
+    id: 'restaurant', title: 'At a restaurant', description: 'Read a menu and order a meal politely.',
+    words: [
+      { vietnamese: 'Nhà hàng', english: 'Restaurant', pronunciation: 'nya hahng', exampleVi: 'Nhà hàng ở gần đây.', exampleEn: 'The restaurant is nearby.' },
+      { vietnamese: 'Thực đơn', english: 'Menu', pronunciation: 'tuhk duhn', exampleVi: 'Đây là thực đơn.', exampleEn: 'This is the menu.' },
+      { vietnamese: 'Gọi món', english: 'Order food', pronunciation: 'goy mawn', exampleVi: 'Chúng tôi muốn gọi món.', exampleEn: 'We would like to order.' },
+      { vietnamese: 'Món này', english: 'This dish', pronunciation: 'mawn nai', exampleVi: 'Món này ngon.', exampleEn: 'This dish is delicious.' },
+      { vietnamese: 'Tính tiền', english: 'Ask for the bill', pronunciation: 'ting tee-un', exampleVi: 'Tính tiền, làm ơn.', exampleEn: 'The bill, please.' }
+    ]
+  },
+  {
+    id: 'travel', title: 'Travel and hotels', description: 'Use essential words for checking in and getting your tickets.',
+    words: [
+      { vietnamese: 'Khách sạn', english: 'Hotel', pronunciation: 'kahk sahn', exampleVi: 'Khách sạn ở gần sân bay.', exampleEn: 'The hotel is near the airport.' },
+      { vietnamese: 'Đặt phòng', english: 'Book a room', pronunciation: 'daht fohng', exampleVi: 'Tôi muốn đặt phòng.', exampleEn: 'I would like to book a room.' },
+      { vietnamese: 'Hộ chiếu', english: 'Passport', pronunciation: 'hoh chee-u', exampleVi: 'Đây là hộ chiếu của tôi.', exampleEn: 'This is my passport.' },
+      { vietnamese: 'Vé', english: 'Ticket', pronunciation: 'veh', exampleVi: 'Tôi có một vé.', exampleEn: 'I have a ticket.' },
+      { vietnamese: 'Bến xe', english: 'Bus station', pronunciation: 'ben seh', exampleVi: 'Bến xe ở đâu?', exampleEn: 'Where is the bus station?' },
+      { vietnamese: 'Chìa khóa', english: 'Key', pronunciation: 'chee-ah khwah', exampleVi: 'Đây là chìa khóa phòng.', exampleEn: 'This is the room key.' }
+    ]
+  },
+  {
+    id: 'home', title: 'At home', description: 'Learn names for familiar rooms and things around the house.',
+    words: [
+      { vietnamese: 'Nhà', english: 'House / home', pronunciation: 'nya', exampleVi: 'Nhà tôi ở gần đây.', exampleEn: 'My home is nearby.' },
+      { vietnamese: 'Phòng', english: 'Room', pronunciation: 'fohng', exampleVi: 'Phòng này rất đẹp.', exampleEn: 'This room is very nice.' },
+      { vietnamese: 'Cửa', english: 'Door', pronunciation: 'kuh-uh', exampleVi: 'Cửa ở bên trái.', exampleEn: 'The door is on the left.' },
+      { vietnamese: 'Bàn', english: 'Table / desk', pronunciation: 'bahn', exampleVi: 'Sách ở trên bàn.', exampleEn: 'The book is on the table.' },
+      { vietnamese: 'Ghế', english: 'Chair', pronunciation: 'gheh', exampleVi: 'Đây là cái ghế.', exampleEn: 'This is a chair.' }
+    ]
+  },
+  {
+    id: 'nature', title: 'Nature and animals', description: 'Talk about trees, flowers, and a few familiar animals.',
+    words: [
+      { vietnamese: 'Cây', english: 'Tree', pronunciation: 'guy', exampleVi: 'Cây này rất cao.', exampleEn: 'This tree is very tall.' },
+      { vietnamese: 'Hoa', english: 'Flower', pronunciation: 'hwah', exampleVi: 'Hoa này rất đẹp.', exampleEn: 'This flower is very pretty.' },
+      { vietnamese: 'Chó', english: 'Dog', pronunciation: 'chaw', exampleVi: 'Tôi có một con chó.', exampleEn: 'I have a dog.' },
+      { vietnamese: 'Mèo', english: 'Cat', pronunciation: 'meh-oh', exampleVi: 'Con mèo đang ngủ.', exampleEn: 'The cat is sleeping.' },
+      { vietnamese: 'Con chim', english: 'Bird', pronunciation: 'gawn chim', exampleVi: 'Con chim ở trên cây.', exampleEn: 'The bird is in the tree.' }
+    ]
+  },
+  {
+    id: 'time', title: 'Time and routine', description: 'Talk about today, yesterday, tomorrow, and your daily plans.',
+    words: [
+      { vietnamese: 'Bây giờ', english: 'Now', pronunciation: 'buy zuh', exampleVi: 'Bây giờ là tám giờ.', exampleEn: 'It is eight o’clock now.' },
+      { vietnamese: 'Hôm qua', english: 'Yesterday', pronunciation: 'hohm kwah', exampleVi: 'Hôm qua tôi ở nhà.', exampleEn: 'I was at home yesterday.' },
+      { vietnamese: 'Hôm nay', english: 'Today', pronunciation: 'hohm nai', exampleVi: 'Hôm nay trời nắng.', exampleEn: 'It is sunny today.' },
+      { vietnamese: 'Ngày mai', english: 'Tomorrow', pronunciation: 'ngai my', exampleVi: 'Ngày mai tôi đi học.', exampleEn: 'I am going to school tomorrow.' },
+      { vietnamese: 'Buổi sáng', english: 'Morning', pronunciation: 'boo-ee sahng', exampleVi: 'Buổi sáng tôi uống trà.', exampleEn: 'I drink tea in the morning.' },
+      { vietnamese: 'Buổi tối', english: 'Evening', pronunciation: 'boo-ee toy', exampleVi: 'Buổi tối tôi ở nhà.', exampleEn: 'I am at home in the evening.' },
+      { vietnamese: 'Rảnh', english: 'Free / available', pronunciation: 'rahnh', exampleVi: 'Ngày mai bạn có rảnh không?', exampleEn: 'Are you free tomorrow?' }
+    ]
+  },
+  {
+    id: 'health', title: 'Health and emergencies', description: 'Ask for help and talk about simple health needs.',
+    words: [
+      { vietnamese: 'Đau', english: 'Pain / hurt', pronunciation: 'dow', exampleVi: 'Tôi bị đau đầu.', exampleEn: 'I have a headache.' },
+      { vietnamese: 'Bác sĩ', english: 'Doctor', pronunciation: 'bahk see', exampleVi: 'Tôi muốn gặp bác sĩ.', exampleEn: 'I would like to see a doctor.' },
+      { vietnamese: 'Thuốc', english: 'Medicine', pronunciation: 'thook', exampleVi: 'Tôi cần thuốc.', exampleEn: 'I need medicine.' },
+      { vietnamese: 'Nhà thuốc', english: 'Pharmacy', pronunciation: 'nya thook', exampleVi: 'Nhà thuốc ở đâu?', exampleEn: 'Where is the pharmacy?' },
+      { vietnamese: 'Cứu tôi', english: 'Help me / save me', pronunciation: 'koo-u toy', exampleVi: 'Làm ơn, cứu tôi!', exampleEn: 'Please help me!' }
+    ]
   }
 ];
 
@@ -198,6 +261,54 @@ const conversations = [
       { speaker: 'Alex', vi: 'Xin lỗi, nhà ga ở đâu?', pronunciation: 'sin loy, nya ga uh dow?', en: 'Excuse me, where is the train station?' },
       { speaker: 'Linh', vi: 'Ở đằng kia, bên trái.', pronunciation: 'uh dang kee-ah, ben chai.', en: 'Over there, on the left.' },
       { speaker: 'Alex', vi: 'Cảm ơn bạn nhiều!', pronunciation: 'kahm uhn ban nyew!', en: 'Thank you so much!' }
+    ]
+  },
+  {
+    title: 'At a restaurant', setting: 'Ordering a meal',
+    lines: [
+      { speaker: 'Alex', vi: 'Cho tôi một bàn cho hai người, làm ơn.', pronunciation: 'chaw toy moht bahn chaw high ngoo-ee, lam uhn.', en: 'A table for two, please.' },
+      { speaker: 'Linh', vi: 'Vâng, mời bạn ngồi. Đây là thực đơn.', pronunciation: 'vuhng, muh-ee ban ngoy. day lah tuhk duhn.', en: 'Sure, please have a seat. Here is the menu.' },
+      { speaker: 'Linh', vi: 'Bạn muốn gọi món gì?', pronunciation: 'ban moon goy mawn zee?', en: 'What would you like to order?' },
+      { speaker: 'Alex', vi: 'Tôi muốn phở và trà.', pronunciation: 'toy moon fuh vah chah.', en: 'I would like phở and tea.' },
+      { speaker: 'Linh', vi: 'Bạn muốn thêm gì không?', pronunciation: 'ban moon them zee khawng?', en: 'Would you like anything else?' },
+      { speaker: 'Alex', vi: 'Không, cảm ơn. Tính tiền, làm ơn.', pronunciation: 'khawng, kahm uhn. ting tee-un, lam uhn.', en: 'No, thank you. The bill, please.' }
+    ]
+  },
+  {
+    title: 'Checking into a hotel', setting: 'At the front desk',
+    lines: [
+      { speaker: 'Alex', vi: 'Xin chào, tôi đã đặt phòng.', pronunciation: 'sin chow, toy dah daht fohng.', en: 'Hello, I booked a room.' },
+      { speaker: 'Linh', vi: 'Bạn có hộ chiếu không?', pronunciation: 'ban gaw hoh chee-u khawng?', en: 'Do you have your passport?' },
+      { speaker: 'Alex', vi: 'Vâng, đây là hộ chiếu của tôi.', pronunciation: 'vuhng, day lah hoh chee-u kuh toy.', en: 'Yes, this is my passport.' },
+      { speaker: 'Linh', vi: 'Cảm ơn. Đây là chìa khóa phòng.', pronunciation: 'kahm uhn. day lah chee-ah khwah fohng.', en: 'Thank you. Here is your room key.' }
+    ]
+  },
+  {
+    title: 'Buying a bus ticket', setting: 'At the bus station',
+    lines: [
+      { speaker: 'Alex', vi: 'Cho tôi một vé đi Đà Nẵng, làm ơn.', pronunciation: 'chaw toy moht veh dee dah nahng, lam uhn.', en: 'One ticket to Đà Nẵng, please.' },
+      { speaker: 'Linh', vi: 'Bạn muốn đi lúc mấy giờ?', pronunciation: 'ban moon dee look may zuh?', en: 'What time would you like to leave?' },
+      { speaker: 'Alex', vi: 'Tôi muốn đi lúc tám giờ.', pronunciation: 'toy moon dee look tahm zuh.', en: 'I would like to leave at eight.' },
+      { speaker: 'Linh', vi: 'Đây là vé của bạn.', pronunciation: 'day lah veh kuh ban.', en: 'Here is your ticket.' }
+    ]
+  },
+  {
+    title: 'At the pharmacy', setting: 'Asking for medicine',
+    lines: [
+      { speaker: 'Alex', vi: 'Xin lỗi, tôi bị đau đầu.', pronunciation: 'sin loy, toy bee dow dow.', en: 'Excuse me, I have a headache.' },
+      { speaker: 'Linh', vi: 'Bạn cần gặp bác sĩ không?', pronunciation: 'ban kuhn gap bahk see khawng?', en: 'Do you need to see a doctor?' },
+      { speaker: 'Alex', vi: 'Không. Tôi cần thuốc.', pronunciation: 'khawng. toy kuhn thook.', en: 'No. I need medicine.' },
+      { speaker: 'Linh', vi: 'Thuốc này có thể giúp bạn.', pronunciation: 'thook nai gaw teh yoop ban.', en: 'This medicine may help you.' },
+      { speaker: 'Alex', vi: 'Cảm ơn bạn.', pronunciation: 'kahm uhn ban.', en: 'Thank you.' }
+    ]
+  },
+  {
+    title: 'Making weekend plans', setting: 'Meeting a friend',
+    lines: [
+      { speaker: 'Linh', vi: 'Ngày mai bạn có rảnh không?', pronunciation: 'ngai my ban gaw rahnh khawng?', en: 'Are you free tomorrow?' },
+      { speaker: 'Alex', vi: 'Vâng, tôi rảnh.', pronunciation: 'vuhng, toy rahnh.', en: 'Yes, I am free.' },
+      { speaker: 'Linh', vi: 'Chúng ta đi uống cà phê nhé?', pronunciation: 'choong tah dee oong kah feh nyeh?', en: 'Shall we go for coffee?' },
+      { speaker: 'Alex', vi: 'Được. Hẹn gặp bạn ngày mai!', pronunciation: 'duhk. hen gap ban ngai my!', en: 'Sure. See you tomorrow!' }
     ]
   }
 ];
@@ -304,9 +415,11 @@ function renderVocabulary() {
   document.querySelector('#word-list').innerHTML = renderCards(allWords.slice(0, 8));
   document.querySelector('#all-word-list').innerHTML = renderCards(allWords);
   document.querySelector('#vocabulary-count').textContent = `${vocabulary.length} words`;
+  document.querySelector('#browse-vocabulary-link').innerHTML = `Browse all ${vocabulary.length} words <span aria-hidden="true">→</span>`;
 }
 
 function renderLessons() {
+  document.querySelector('#browse-lessons-link').innerHTML = `Browse all ${lessons.length} lessons <span aria-hidden="true">→</span>`;
   document.querySelector('#lesson-list').innerHTML = lessons.map((lesson, index) => `
     <section class="lesson-topic" id="topic-${lesson.id}" aria-labelledby="topic-${lesson.id}-title">
       <div class="lesson-topic-heading">
@@ -328,6 +441,7 @@ function renderLessons() {
 }
 
 function renderConversations() {
+  document.querySelector('#conversation-count').textContent = `Practice with ${conversations.length} short, beginner-friendly dialogues.`;
   document.querySelector('#conversation-list').innerHTML = conversations.map((conversation) => `
     <article class="conversation-card">
       <div class="conversation-title"><h2>${conversation.title}</h2><span>${conversation.setting}</span></div>
