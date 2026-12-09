@@ -1006,7 +1006,7 @@ function renderLessons() {
       <div class="lesson-word-grid">${lesson.words.map((word) => `
         <article class="lesson-word">
           <div class="lesson-word-heading"><div><h3>${word.vietnamese}</h3><span class="lesson-meaning">${word.english}</span></div>
-            <button class="sound-button" data-speak-text="${word.vietnamese}" aria-label="Hear ${word.vietnamese}">▶</button>
+            <button class="sound-button" data-speak-text="${word.vietnamese}" data-pronunciation="${word.pronunciation}" aria-label="Hear ${word.vietnamese}">▶</button>
           </div>
           <p class="lesson-pronunciation">Sounds like: <span>${word.pronunciation}</span></p>
           <div class="example-sentence"><span>EXAMPLE</span><strong>${word.exampleVi}</strong><p>${word.exampleEn}</p></div>
@@ -1025,7 +1025,7 @@ function renderConversations() {
         <div class="dialogue-line">
           <span class="speaker">${line.speaker}</span>
           <div class="dialogue-copy"><strong>${line.vi}</strong><p>${line.en}</p><small>Sounds like: ${line.pronunciation}</small></div>
-          <button class="sound-button" data-speak-text="${line.vi}" aria-label="Hear ${line.vi}">▶</button>
+          <button class="sound-button" data-speak-text="${line.vi}" data-pronunciation="${line.pronunciation}" aria-label="Hear ${line.vi}">▶</button>
         </div>
       `).join('')}
     </article>
@@ -1113,7 +1113,7 @@ function moveCard(direction) {
 
 let browserSpeechRequestId = 0;
 
-function useBrowserSpeech(text, requestId) {
+function useBrowserSpeech(text, pronunciation, requestId) {
   if (requestId !== speechRequestId || browserSpeechRequestId === requestId) return;
   browserSpeechRequestId = requestId;
   window.clearTimeout(speechTimeout);
@@ -1130,17 +1130,19 @@ function useBrowserSpeech(text, requestId) {
 
   const voices = window.speechSynthesis.getVoices();
   const vietnameseVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith('vi'));
-  if (!vietnameseVoice) {
-    showToast('Online audio failed and no Vietnamese browser voice is installed.');
+  const englishVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith('en'));
+  if (!vietnameseVoice && !pronunciation) {
+    showToast('Online audio failed and no pronunciation guide is available.');
     return;
   }
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'vi-VN';
-  utterance.voice = vietnameseVoice;
+  const utterance = new SpeechSynthesisUtterance(vietnameseVoice ? text : pronunciation);
+  utterance.lang = vietnameseVoice ? 'vi-VN' : 'en-US';
+  if (vietnameseVoice || englishVoice) utterance.voice = vietnameseVoice || englishVoice;
+  utterance.rate = vietnameseVoice ? 0.9 : 0.85;
   utterance.onstart = () => {
     if (requestId === speechRequestId) {
-      showToast('Playing Vietnamese pronunciation.');
+      showToast(vietnameseVoice ? 'Playing Vietnamese pronunciation.' : 'Reading the pronunciation guide (approximate).');
     }
   };
   utterance.onerror = () => {
@@ -1150,14 +1152,14 @@ function useBrowserSpeech(text, requestId) {
   try {
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
-    showToast('Playing Vietnamese pronunciation.');
+    showToast(vietnameseVoice ? 'Playing Vietnamese pronunciation.' : 'Reading the pronunciation guide…');
   } catch (error) {
     console.error('Browser speech synthesis could not start.', error);
     showToast('Could not play speech. Check your browser sound settings.');
   }
 }
 
-function speak(text) {
+function speak(text, pronunciation) {
   const requestId = ++speechRequestId;
   window.clearTimeout(speechTimeout);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -1187,22 +1189,22 @@ function speak(text) {
     audio.addEventListener('error', () => {
       if (requestId !== speechRequestId) return;
       console.error('Vietnamese speech audio could not be loaded.', audio.error);
-      useBrowserSpeech(text, requestId);
+      useBrowserSpeech(text, pronunciation, requestId);
     }, { once: true });
 
     showToast('Loading Vietnamese pronunciation…');
     speechTimeout = window.setTimeout(() => {
       if (requestId !== speechRequestId) return;
-      useBrowserSpeech(text, requestId);
+      useBrowserSpeech(text, pronunciation, requestId);
     }, 20000);
     audio.play().catch((error) => {
       if (requestId !== speechRequestId) return;
       console.error('Vietnamese speech audio could not play.', error);
-      useBrowserSpeech(text, requestId);
+      useBrowserSpeech(text, pronunciation, requestId);
     });
   } catch (error) {
     console.error('Could not start Vietnamese speech audio.', error);
-    showToast('Vietnamese audio is not supported in this browser.');
+    useBrowserSpeech(text, pronunciation, requestId);
   }
 }
 
@@ -1300,15 +1302,18 @@ document.querySelectorAll('[data-go]').forEach((button) => button.addEventListen
 document.querySelector('#vocabulary-search').addEventListener('input', renderVocabulary);
 ['#word-list', '#all-word-list'].forEach((selector) => document.querySelector(selector).addEventListener('click', (event) => {
   const button = event.target.closest('[data-speak]');
-  if (button) speak(vocabulary[Number(button.dataset.speak)].vietnamese);
+  if (button) {
+    const word = vocabulary[Number(button.dataset.speak)];
+    speak(word.vietnamese, word.pronunciation);
+  }
 }));
 document.querySelector('#conversation-list').addEventListener('click', (event) => {
   const button = event.target.closest('[data-speak-text]');
-  if (button) speak(button.dataset.speakText);
+  if (button) speak(button.dataset.speakText, button.dataset.pronunciation);
 });
 document.querySelector('#lesson-list').addEventListener('click', (event) => {
   const button = event.target.closest('[data-speak-text]');
-  if (button) speak(button.dataset.speakText);
+  if (button) speak(button.dataset.speakText, button.dataset.pronunciation);
 });
 document.querySelector('#flashcard').addEventListener('click', flipFlashcard);
 document.querySelector('#previous-card').addEventListener('click', () => moveCard(-1));
