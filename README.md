@@ -18,7 +18,7 @@ The current implementation is a beginner-friendly web app for learning Vietnames
 
 ### Open the app online
 
-Visit the [Vietnamese Learning App](https://final-projectkai.github.io/language-learning-app/open-app/). The `open-app` folder provides a shortcut to the app, and GitHub Pages publishes the site when changes are pushed to `main` or the project branch.
+Visit the [Vietnamese Learning App](https://final-projectkai.github.io/language-learning-app/open-app/). The `open-app` folder provides a shortcut to the app hosted with GitHub Pages.
 
 The Lessons view covers greetings, introductions, numbers, food, family, everyday expressions, colors, days, weather, places, transportation, shopping, actions, feelings, restaurants, hotels, home, nature, daily routines, and health. Each vocabulary item includes its English meaning, an approximate pronunciation guide, and an example sentence. Quiz answers ignore letter case and extra whitespace while preserving Vietnamese accents.
 
