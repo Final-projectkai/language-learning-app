@@ -230,6 +230,343 @@ const lessons = [
   }
 ];
 
+const expandedLessons = [
+  {
+    id: 'fruits', title: 'Fruit', description: 'Name sweet, familiar fruit you may find at a market.',
+    words: [
+      { vietnamese: 'Táo', english: 'Apple', pronunciation: 'tow', exampleVi: 'Tôi ăn một quả táo.', exampleEn: 'I eat an apple.' },
+      { vietnamese: 'Chuối', english: 'Banana', pronunciation: 'choo-oh-ee', exampleVi: 'Quả chuối này chín rồi.', exampleEn: 'This banana is ripe.' },
+      { vietnamese: 'Cam', english: 'Orange', pronunciation: 'kahm', exampleVi: 'Tôi uống nước cam.', exampleEn: 'I drink orange juice.' },
+      { vietnamese: 'Xoài', english: 'Mango', pronunciation: 'swhy', exampleVi: 'Xoài ngọt và ngon.', exampleEn: 'Mango is sweet and delicious.' },
+      { vietnamese: 'Dưa hấu', english: 'Watermelon', pronunciation: 'zoo-uh how', exampleVi: 'Dưa hấu rất mát.', exampleEn: 'Watermelon is very refreshing.' },
+      { vietnamese: 'Nho', english: 'Grapes', pronunciation: 'nyaw', exampleVi: 'Tôi mua một chùm nho.', exampleEn: 'I buy a bunch of grapes.' }
+    ]
+  },
+  {
+    id: 'vegetables', title: 'Vegetables', description: 'Learn the names of vegetables used in everyday meals.',
+    words: [
+      { vietnamese: 'Cà rốt', english: 'Carrot', pronunciation: 'kah zot', exampleVi: 'Tôi cho cà rốt vào canh.', exampleEn: 'I put carrots in the soup.' },
+      { vietnamese: 'Khoai tây', english: 'Potato', pronunciation: 'khwhy tay', exampleVi: 'Khoai tây ở trên bàn.', exampleEn: 'The potatoes are on the table.' },
+      { vietnamese: 'Cà chua', english: 'Tomato', pronunciation: 'kah choo-uh', exampleVi: 'Tôi cắt cà chua.', exampleEn: 'I cut the tomato.' },
+      { vietnamese: 'Hành tây', english: 'Onion', pronunciation: 'hahn tay', exampleVi: 'Mẹ thái hành tây.', exampleEn: 'Mom slices the onion.' },
+      { vietnamese: 'Dưa chuột', english: 'Cucumber', pronunciation: 'zoo-uh choo-uht', exampleVi: 'Dưa chuột này tươi.', exampleEn: 'This cucumber is fresh.' },
+      { vietnamese: 'Bắp cải', english: 'Cabbage', pronunciation: 'bahp guy', exampleVi: 'Tôi nấu bắp cải.', exampleEn: 'I cook cabbage.' }
+    ]
+  },
+  {
+    id: 'clothing', title: 'Clothes', description: 'Talk about clothes and what you wear.',
+    words: [
+      { vietnamese: 'Áo sơ mi', english: 'Shirt', pronunciation: 'ow suh mee', exampleVi: 'Tôi mặc áo sơ mi trắng.', exampleEn: 'I wear a white shirt.' },
+      { vietnamese: 'Quần dài', english: 'Trousers / pants', pronunciation: 'kwuhn zye', exampleVi: 'Quần dài màu đen.', exampleEn: 'The trousers are black.' },
+      { vietnamese: 'Váy', english: 'Skirt / dress', pronunciation: 'vye', exampleVi: 'Chiếc váy này đẹp.', exampleEn: 'This dress is pretty.' },
+      { vietnamese: 'Giày', english: 'Shoes', pronunciation: 'zye', exampleVi: 'Giày của tôi ở đây.', exampleEn: 'My shoes are here.' },
+      { vietnamese: 'Tất', english: 'Socks', pronunciation: 'tuht', exampleVi: 'Tôi cần một đôi tất.', exampleEn: 'I need a pair of socks.' },
+      { vietnamese: 'Áo khoác', english: 'Jacket / coat', pronunciation: 'ow khwahk', exampleVi: 'Trời lạnh, tôi mặc áo khoác.', exampleEn: 'It is cold, so I wear a coat.' }
+    ]
+  },
+  {
+    id: 'body', title: 'Parts of the body', description: 'Learn simple words for parts of the body.',
+    words: [
+      { vietnamese: 'Đầu', english: 'Head', pronunciation: 'duh-uh', exampleVi: 'Tôi bị đau đầu.', exampleEn: 'I have a headache.' },
+      { vietnamese: 'Mắt', english: 'Eye', pronunciation: 'maht', exampleVi: 'Mắt tôi màu nâu.', exampleEn: 'My eyes are brown.' },
+      { vietnamese: 'Tai', english: 'Ear', pronunciation: 'tie', exampleVi: 'Tai tôi nghe rõ.', exampleEn: 'My ears hear clearly.' },
+      { vietnamese: 'Mũi', english: 'Nose', pronunciation: 'moo-ee', exampleVi: 'Mũi của em bé nhỏ.', exampleEn: 'The baby’s nose is small.' },
+      { vietnamese: 'Miệng', english: 'Mouth', pronunciation: 'mee-uhng', exampleVi: 'Mở miệng, làm ơn.', exampleEn: 'Open your mouth, please.' },
+      { vietnamese: 'Tay', english: 'Hand / arm', pronunciation: 'tie', exampleVi: 'Tôi rửa tay.', exampleEn: 'I wash my hands.' }
+    ]
+  },
+  {
+    id: 'classroom', title: 'In the classroom', description: 'Recognize useful objects you may use in class.',
+    words: [
+      { vietnamese: 'Bút', english: 'Pen', pronunciation: 'boot', exampleVi: 'Đây là bút của tôi.', exampleEn: 'This is my pen.' },
+      { vietnamese: 'Bút chì', english: 'Pencil', pronunciation: 'boot chee', exampleVi: 'Tôi viết bằng bút chì.', exampleEn: 'I write with a pencil.' },
+      { vietnamese: 'Vở', english: 'Notebook', pronunciation: 'vuh', exampleVi: 'Quyển vở ở trong cặp.', exampleEn: 'The notebook is in the bag.' },
+      { vietnamese: 'Thước', english: 'Ruler', pronunciation: 'too-uhk', exampleVi: 'Tôi có một cái thước.', exampleEn: 'I have a ruler.' },
+      { vietnamese: 'Bảng', english: 'Board', pronunciation: 'bahng', exampleVi: 'Cô giáo viết lên bảng.', exampleEn: 'The teacher writes on the board.' },
+      { vietnamese: 'Cặp sách', english: 'School bag', pronunciation: 'kahp sahk', exampleVi: 'Cặp sách của tôi nặng.', exampleEn: 'My school bag is heavy.' }
+    ]
+  },
+  {
+    id: 'school-subjects', title: 'School subjects', description: 'Say which subjects you study at school.',
+    words: [
+      { vietnamese: 'Toán', english: 'Math', pronunciation: 'twahn', exampleVi: 'Tôi học toán vào thứ Hai.', exampleEn: 'I study math on Monday.' },
+      { vietnamese: 'Tiếng Anh', english: 'English language', pronunciation: 'tee-uhng ahn', exampleVi: 'Tiếng Anh rất thú vị.', exampleEn: 'English is very interesting.' },
+      { vietnamese: 'Lịch sử', english: 'History', pronunciation: 'lik soo', exampleVi: 'Chúng tôi học lịch sử.', exampleEn: 'We study history.' },
+      { vietnamese: 'Khoa học', english: 'Science', pronunciation: 'khwah hawk', exampleVi: 'Em thích môn khoa học.', exampleEn: 'I like science.' },
+      { vietnamese: 'Nghệ thuật', english: 'Art', pronunciation: 'ngeh thoo-uht', exampleVi: 'Lớp nghệ thuật bắt đầu lúc hai giờ.', exampleEn: 'Art class starts at two.' },
+      { vietnamese: 'Bài tập', english: 'Homework / exercise', pronunciation: 'by tuh-p', exampleVi: 'Tôi làm bài tập ở nhà.', exampleEn: 'I do my homework at home.' }
+    ]
+  },
+  {
+    id: 'jobs', title: 'Jobs and work', description: 'Learn the names of common jobs.',
+    words: [
+      { vietnamese: 'Giáo viên', english: 'Teacher', pronunciation: 'zow vee-un', exampleVi: 'Cô ấy là giáo viên.', exampleEn: 'She is a teacher.' },
+      { vietnamese: 'Kỹ sư', english: 'Engineer', pronunciation: 'kee soo', exampleVi: 'Anh tôi là kỹ sư.', exampleEn: 'My older brother is an engineer.' },
+      { vietnamese: 'Đầu bếp', english: 'Chef / cook', pronunciation: 'duh-uh bep', exampleVi: 'Đầu bếp nấu phở.', exampleEn: 'The chef cooks phở.' },
+      { vietnamese: 'Y tá', english: 'Nurse', pronunciation: 'ee tah', exampleVi: 'Y tá làm việc ở bệnh viện.', exampleEn: 'The nurse works at the hospital.' },
+      { vietnamese: 'Nông dân', english: 'Farmer', pronunciation: 'nawng zuhn', exampleVi: 'Bác ấy là nông dân.', exampleEn: 'He is a farmer.' },
+      { vietnamese: 'Nghệ sĩ', english: 'Artist / performer', pronunciation: 'ngeh see', exampleVi: 'Nghệ sĩ hát rất hay.', exampleEn: 'The performer sings very well.' }
+    ]
+  },
+  {
+    id: 'hobbies', title: 'Hobbies and free time', description: 'Share a few things you enjoy doing in your free time.',
+    words: [
+      { vietnamese: 'Đọc sách', english: 'Read books', pronunciation: 'dawk sahk', exampleVi: 'Tôi thích đọc sách.', exampleEn: 'I like reading books.' },
+      { vietnamese: 'Xem phim', english: 'Watch a movie', pronunciation: 'sem feem', exampleVi: 'Chúng tôi xem phim tối nay.', exampleEn: 'We are watching a movie tonight.' },
+      { vietnamese: 'Chụp ảnh', english: 'Take photos', pronunciation: 'choop ahn', exampleVi: 'Tôi chụp ảnh hoa.', exampleEn: 'I take photos of flowers.' },
+      { vietnamese: 'Vẽ', english: 'Draw / paint', pronunciation: 'veh', exampleVi: 'Em bé thích vẽ.', exampleEn: 'The child likes to draw.' },
+      { vietnamese: 'Làm vườn', english: 'Garden', pronunciation: 'lam vuhn', exampleVi: 'Bố làm vườn vào cuối tuần.', exampleEn: 'Dad gardens on the weekend.' },
+      { vietnamese: 'Nấu ăn', english: 'Cook', pronunciation: 'now-uhk uhn', exampleVi: 'Tôi học nấu ăn.', exampleEn: 'I am learning to cook.' }
+    ]
+  },
+  {
+    id: 'sports', title: 'Sports and exercise', description: 'Talk about sports and healthy activities.',
+    words: [
+      { vietnamese: 'Bóng đá', english: 'Soccer / football', pronunciation: 'bawng dah', exampleVi: 'Chúng tôi chơi bóng đá.', exampleEn: 'We play soccer.' },
+      { vietnamese: 'Bơi', english: 'Swim', pronunciation: 'buh-ee', exampleVi: 'Tôi bơi vào buổi sáng.', exampleEn: 'I swim in the morning.' },
+      { vietnamese: 'Chạy', english: 'Run', pronunciation: 'chye', exampleVi: 'Cô ấy chạy trong công viên.', exampleEn: 'She runs in the park.' },
+      { vietnamese: 'Bóng rổ', english: 'Basketball', pronunciation: 'bawng zuh', exampleVi: 'Anh ấy chơi bóng rổ.', exampleEn: 'He plays basketball.' },
+      { vietnamese: 'Cầu lông', english: 'Badminton', pronunciation: 'kuh-ow lawng', exampleVi: 'Tôi chơi cầu lông với bạn.', exampleEn: 'I play badminton with a friend.' },
+      { vietnamese: 'Tập thể dục', english: 'Exercise', pronunciation: 'tahp teh zook', exampleVi: 'Mẹ tập thể dục mỗi ngày.', exampleEn: 'Mom exercises every day.' }
+    ]
+  },
+  {
+    id: 'music', title: 'Music and performing', description: 'Talk about music, instruments, and performing.',
+    words: [
+      { vietnamese: 'Bài hát', english: 'Song', pronunciation: 'by haht', exampleVi: 'Bài hát này rất hay.', exampleEn: 'This song is very good.' },
+      { vietnamese: 'Đàn ghi-ta', english: 'Guitar', pronunciation: 'dahn gee-tah', exampleVi: 'Bạn tôi chơi đàn ghi-ta.', exampleEn: 'My friend plays guitar.' },
+      { vietnamese: 'Đàn piano', english: 'Piano', pronunciation: 'dahn pee-ah-noh', exampleVi: 'Em gái học đàn piano.', exampleEn: 'My younger sister learns piano.' },
+      { vietnamese: 'Hát', english: 'Sing', pronunciation: 'haht', exampleVi: 'Chúng tôi hát cùng nhau.', exampleEn: 'We sing together.' },
+      { vietnamese: 'Nhảy', english: 'Dance / jump', pronunciation: 'nye', exampleVi: 'Họ nhảy theo nhạc.', exampleEn: 'They dance to the music.' },
+      { vietnamese: 'Buổi hòa nhạc', english: 'Concert', pronunciation: 'boo-ee hwah nyahk', exampleVi: 'Tối nay có buổi hòa nhạc.', exampleEn: 'There is a concert tonight.' }
+    ]
+  },
+  {
+    id: 'technology', title: 'Technology and communication', description: 'Use everyday words for phones, computers, and messages.',
+    words: [
+      { vietnamese: 'Điện thoại', english: 'Phone', pronunciation: 'dee-un thwhy', exampleVi: 'Điện thoại của tôi ở đây.', exampleEn: 'My phone is here.' },
+      { vietnamese: 'Máy tính', english: 'Computer', pronunciation: 'my ting', exampleVi: 'Tôi làm việc trên máy tính.', exampleEn: 'I work on the computer.' },
+      { vietnamese: 'Internet', english: 'Internet', pronunciation: 'in-ter-net', exampleVi: 'Ở đây có Internet không?', exampleEn: 'Is there internet here?' },
+      { vietnamese: 'Tin nhắn', english: 'Text message', pronunciation: 'tin nyahn', exampleVi: 'Tôi gửi tin nhắn cho bạn.', exampleEn: 'I send you a text message.' },
+      { vietnamese: 'Email', english: 'Email', pronunciation: 'ee-mayl', exampleVi: 'Tôi gửi email hôm nay.', exampleEn: 'I send an email today.' },
+      { vietnamese: 'Sạc pin', english: 'Charge the battery', pronunciation: 'sahk pin', exampleVi: 'Tôi cần sạc pin điện thoại.', exampleEn: 'I need to charge my phone.' }
+    ]
+  },
+  {
+    id: 'chores', title: 'Household chores', description: 'Describe a few small jobs you do around the home.',
+    words: [
+      { vietnamese: 'Dọn nhà', english: 'Clean the house', pronunciation: 'zawn nya', exampleVi: 'Tôi dọn nhà vào thứ Bảy.', exampleEn: 'I clean the house on Saturday.' },
+      { vietnamese: 'Quét nhà', english: 'Sweep the floor', pronunciation: 'kwet nya', exampleVi: 'Em quét nhà giúp mẹ.', exampleEn: 'I help Mom sweep the floor.' },
+      { vietnamese: 'Rửa bát', english: 'Wash the dishes', pronunciation: 'zoo-uh baht', exampleVi: 'Anh rửa bát sau bữa tối.', exampleEn: 'He washes the dishes after dinner.' },
+      { vietnamese: 'Giặt quần áo', english: 'Wash clothes', pronunciation: 'zaht kwuhn ow', exampleVi: 'Tôi giặt quần áo hôm nay.', exampleEn: 'I wash clothes today.' },
+      { vietnamese: 'Lau nhà', english: 'Mop the floor', pronunciation: 'low nya', exampleVi: 'Bố lau nhà buổi sáng.', exampleEn: 'Dad mops the floor in the morning.' },
+      { vietnamese: 'Đổ rác', english: 'Take out the trash', pronunciation: 'duh zuh-ahk', exampleVi: 'Làm ơn đổ rác.', exampleEn: 'Please take out the trash.' }
+    ]
+  },
+  {
+    id: 'bathroom', title: 'In the bathroom', description: 'Name common bathroom items and routines.',
+    words: [
+      { vietnamese: 'Bàn chải đánh răng', english: 'Toothbrush', pronunciation: 'bahn chai dahng rahng', exampleVi: 'Bàn chải đánh răng ở trong phòng tắm.', exampleEn: 'The toothbrush is in the bathroom.' },
+      { vietnamese: 'Kem đánh răng', english: 'Toothpaste', pronunciation: 'kem dahng rahng', exampleVi: 'Tôi cần kem đánh răng.', exampleEn: 'I need toothpaste.' },
+      { vietnamese: 'Xà phòng', english: 'Soap', pronunciation: 'sah fohng', exampleVi: 'Xà phòng ở cạnh bồn rửa.', exampleEn: 'The soap is beside the sink.' },
+      { vietnamese: 'Khăn tắm', english: 'Bath towel', pronunciation: 'kahn tahm', exampleVi: 'Khăn tắm sạch ở đây.', exampleEn: 'The clean towel is here.' },
+      { vietnamese: 'Vòi sen', english: 'Shower', pronunciation: 'voy sen', exampleVi: 'Vòi sen ở trong phòng tắm.', exampleEn: 'The shower is in the bathroom.' },
+      { vietnamese: 'Dầu gội', english: 'Shampoo', pronunciation: 'zow goy', exampleVi: 'Tôi mua dầu gội mới.', exampleEn: 'I buy new shampoo.' }
+    ]
+  },
+  {
+    id: 'bedroom', title: 'In the bedroom', description: 'Learn the names of a few things in a bedroom.',
+    words: [
+      { vietnamese: 'Giường', english: 'Bed', pronunciation: 'zuh-uhng', exampleVi: 'Con mèo ngủ trên giường.', exampleEn: 'The cat sleeps on the bed.' },
+      { vietnamese: 'Gối', english: 'Pillow', pronunciation: 'goy', exampleVi: 'Cái gối mềm.', exampleEn: 'The pillow is soft.' },
+      { vietnamese: 'Chăn', english: 'Blanket', pronunciation: 'chahn', exampleVi: 'Tôi cần một cái chăn.', exampleEn: 'I need a blanket.' },
+      { vietnamese: 'Tủ quần áo', english: 'Wardrobe', pronunciation: 'too kwuhn ow', exampleVi: 'Áo ở trong tủ quần áo.', exampleEn: 'The shirt is in the wardrobe.' },
+      { vietnamese: 'Cửa sổ', english: 'Window', pronunciation: 'koo-uh suh', exampleVi: 'Mở cửa sổ, làm ơn.', exampleEn: 'Open the window, please.' },
+      { vietnamese: 'Đèn', english: 'Light / lamp', pronunciation: 'den', exampleVi: 'Tắt đèn trước khi ngủ.', exampleEn: 'Turn off the light before sleeping.' }
+    ]
+  },
+  {
+    id: 'cooking', title: 'Cooking tools', description: 'Recognize simple kitchen tools and dishes.',
+    words: [
+      { vietnamese: 'Nhà bếp', english: 'Kitchen', pronunciation: 'nya bep', exampleVi: 'Mẹ đang ở trong nhà bếp.', exampleEn: 'Mom is in the kitchen.' },
+      { vietnamese: 'Nồi', english: 'Pot', pronunciation: 'noy', exampleVi: 'Canh ở trong nồi.', exampleEn: 'The soup is in the pot.' },
+      { vietnamese: 'Chảo', english: 'Pan', pronunciation: 'chow', exampleVi: 'Trứng ở trong chảo.', exampleEn: 'The eggs are in the pan.' },
+      { vietnamese: 'Dao', english: 'Knife', pronunciation: 'zow', exampleVi: 'Con dao ở trên bàn.', exampleEn: 'The knife is on the table.' },
+      { vietnamese: 'Thìa', english: 'Spoon', pronunciation: 'thee-uh', exampleVi: 'Tôi ăn súp bằng thìa.', exampleEn: 'I eat soup with a spoon.' },
+      { vietnamese: 'Đũa', english: 'Chopsticks', pronunciation: 'doo-uh', exampleVi: 'Tôi dùng đũa để ăn.', exampleEn: 'I use chopsticks to eat.' }
+    ]
+  },
+  {
+    id: 'breakfast', title: 'Breakfast foods', description: 'Talk about simple foods you might have for breakfast.',
+    words: [
+      { vietnamese: 'Trứng', english: 'Egg', pronunciation: 'choong', exampleVi: 'Tôi ăn trứng vào buổi sáng.', exampleEn: 'I eat eggs in the morning.' },
+      { vietnamese: 'Bánh bao', english: 'Steamed bun', pronunciation: 'bahn bow', exampleVi: 'Tôi mua một cái bánh bao.', exampleEn: 'I buy a steamed bun.' },
+      { vietnamese: 'Cháo', english: 'Rice porridge', pronunciation: 'chow', exampleVi: 'Cháo nóng rất ngon.', exampleEn: 'Hot rice porridge is delicious.' },
+      { vietnamese: 'Bơ', english: 'Butter / avocado', pronunciation: 'buh', exampleVi: 'Tôi ăn bánh mì với bơ.', exampleEn: 'I eat bread with butter.' },
+      { vietnamese: 'Đường', english: 'Sugar', pronunciation: 'zuh-uhng', exampleVi: 'Tôi cho đường vào trà.', exampleEn: 'I put sugar in my tea.' },
+      { vietnamese: 'Muối', english: 'Salt', pronunciation: 'moo-oh-ee', exampleVi: 'Món ăn cần thêm muối.', exampleEn: 'The dish needs more salt.' }
+    ]
+  },
+  {
+    id: 'seasons', title: 'Months and seasons', description: 'Talk about the months of the year and the seasons.',
+    words: [
+      { vietnamese: 'Tháng Một', english: 'January', pronunciation: 'thahng moht', exampleVi: 'Sinh nhật tôi vào tháng Một.', exampleEn: 'My birthday is in January.' },
+      { vietnamese: 'Tháng Hai', english: 'February', pronunciation: 'thahng high', exampleVi: 'Tháng Hai có ít ngày.', exampleEn: 'February has fewer days.' },
+      { vietnamese: 'Tháng Ba', english: 'March', pronunciation: 'thahng bah', exampleVi: 'Trường học mở cửa vào tháng Ba.', exampleEn: 'School opens in March.' },
+      { vietnamese: 'Tháng Tư', english: 'April', pronunciation: 'thahng tuh', exampleVi: 'Tháng Tư thường ấm.', exampleEn: 'April is often warm.' },
+      { vietnamese: 'Mùa xuân', english: 'Spring', pronunciation: 'moo-uh shoo-uhn', exampleVi: 'Mùa xuân có nhiều hoa.', exampleEn: 'There are many flowers in spring.' },
+      { vietnamese: 'Mùa hè', english: 'Summer', pronunciation: 'moo-uh heh', exampleVi: 'Mùa hè trời nóng.', exampleEn: 'It is hot in summer.' },
+      { vietnamese: 'Mùa thu', english: 'Autumn / fall', pronunciation: 'moo-uh too', exampleVi: 'Mùa thu có gió mát.', exampleEn: 'There is a cool breeze in autumn.' },
+      { vietnamese: 'Mùa đông', english: 'Winter', pronunciation: 'moo-uh dawm', exampleVi: 'Mùa đông tôi mặc áo khoác.', exampleEn: 'I wear a coat in winter.' }
+    ]
+  },
+  {
+    id: 'city-services', title: 'Around the city', description: 'Find helpful places and services in a town.',
+    words: [
+      { vietnamese: 'Công viên', english: 'Park', pronunciation: 'kawng vee-un', exampleVi: 'Chúng tôi đi bộ trong công viên.', exampleEn: 'We walk in the park.' },
+      { vietnamese: 'Ngân hàng', english: 'Bank', pronunciation: 'nguhn hahng', exampleVi: 'Ngân hàng mở cửa lúc tám giờ.', exampleEn: 'The bank opens at eight.' },
+      { vietnamese: 'Bưu điện', english: 'Post office', pronunciation: 'boo dee-un', exampleVi: 'Bưu điện ở gần chợ.', exampleEn: 'The post office is near the market.' },
+      { vietnamese: 'Thư viện', english: 'Library', pronunciation: 'thoo vee-un', exampleVi: 'Tôi đọc sách ở thư viện.', exampleEn: 'I read books at the library.' },
+      { vietnamese: 'Rạp chiếu phim', english: 'Movie theater', pronunciation: 'rahp chee-u feem', exampleVi: 'Rạp chiếu phim ở trung tâm.', exampleEn: 'The movie theater is downtown.' },
+      { vietnamese: 'Siêu thị', english: 'Supermarket', pronunciation: 'see-u thee', exampleVi: 'Tôi mua thức ăn ở siêu thị.', exampleEn: 'I buy food at the supermarket.' }
+    ]
+  },
+  {
+    id: 'money', title: 'Money and paying', description: 'Use simple phrases when paying for something.',
+    words: [
+      { vietnamese: 'Tiền mặt', english: 'Cash', pronunciation: 'tee-un maht', exampleVi: 'Tôi trả bằng tiền mặt.', exampleEn: 'I pay with cash.' },
+      { vietnamese: 'Thẻ ngân hàng', english: 'Bank card', pronunciation: 'theh nguhn hahng', exampleVi: 'Bạn có nhận thẻ ngân hàng không?', exampleEn: 'Do you accept bank cards?' },
+      { vietnamese: 'Hóa đơn', english: 'Bill / receipt', pronunciation: 'hwah duhn', exampleVi: 'Tôi cần hóa đơn.', exampleEn: 'I need a receipt.' },
+      { vietnamese: 'Tiền lẻ', english: 'Small change', pronunciation: 'tee-un leh', exampleVi: 'Bạn có tiền lẻ không?', exampleEn: 'Do you have small change?' },
+      { vietnamese: 'Trả tiền', english: 'Pay money', pronunciation: 'chah tee-un', exampleVi: 'Tôi trả tiền ở đây.', exampleEn: 'I pay here.' },
+      { vietnamese: 'Miễn phí', english: 'Free of charge', pronunciation: 'mee-un fee', exampleVi: 'Nước ở đây miễn phí.', exampleEn: 'The water here is free.' }
+    ]
+  },
+  {
+    id: 'beach', title: 'At the beach', description: 'Describe a day by the sea.',
+    words: [
+      { vietnamese: 'Bãi biển', english: 'Beach', pronunciation: 'by bee-un', exampleVi: 'Bãi biển rất đẹp.', exampleEn: 'The beach is beautiful.' },
+      { vietnamese: 'Biển', english: 'Sea', pronunciation: 'bee-un', exampleVi: 'Biển hôm nay xanh.', exampleEn: 'The sea is blue today.' },
+      { vietnamese: 'Cát', english: 'Sand', pronunciation: 'kaht', exampleVi: 'Cát rất nóng.', exampleEn: 'The sand is very hot.' },
+      { vietnamese: 'Vỏ sò', english: 'Seashell', pronunciation: 'vaw saw', exampleVi: 'Em bé nhặt một cái vỏ sò.', exampleEn: 'The child picks up a seashell.' },
+      { vietnamese: 'Đảo', english: 'Island', pronunciation: 'dow', exampleVi: 'Con đảo này nhỏ.', exampleEn: 'This island is small.' },
+      { vietnamese: 'Áo tắm', english: 'Swimsuit', pronunciation: 'ow tahm', exampleVi: 'Tôi mang áo tắm đi biển.', exampleEn: 'I bring a swimsuit to the beach.' }
+    ]
+  },
+  {
+    id: 'personality', title: 'Personality and character', description: 'Use kind, simple words to describe someone.',
+    words: [
+      { vietnamese: 'Thân thiện', english: 'Friendly', pronunciation: 'thuhn tee-un', exampleVi: 'Cô giáo rất thân thiện.', exampleEn: 'The teacher is very friendly.' },
+      { vietnamese: 'Tốt bụng', english: 'Kind-hearted', pronunciation: 'toht boomg', exampleVi: 'Bạn tôi rất tốt bụng.', exampleEn: 'My friend is very kind.' },
+      { vietnamese: 'Vui tính', english: 'Cheerful / fun', pronunciation: 'voo-ee ting', exampleVi: 'Anh ấy vui tính.', exampleEn: 'He is cheerful.' },
+      { vietnamese: 'Chăm chỉ', english: 'Hardworking', pronunciation: 'chahm chee', exampleVi: 'Chị tôi chăm chỉ học bài.', exampleEn: 'My older sister studies hard.' },
+      { vietnamese: 'Nhút nhát', english: 'Shy', pronunciation: 'nyoot nyaht', exampleVi: 'Lúc đầu tôi hơi nhút nhát.', exampleEn: 'At first, I am a little shy.' },
+      { vietnamese: 'Thông minh', english: 'Smart', pronunciation: 'thawng meen', exampleVi: 'Bạn ấy rất thông minh.', exampleEn: 'That person is very smart.' }
+    ]
+  },
+  {
+    id: 'directions', title: 'Giving directions', description: 'Understand a few more helpful direction words.',
+    words: [
+      { vietnamese: 'Đi thẳng', english: 'Go straight', pronunciation: 'dee thahng', exampleVi: 'Đi thẳng đến ngã tư.', exampleEn: 'Go straight to the intersection.' },
+      { vietnamese: 'Rẽ trái', english: 'Turn left', pronunciation: 'zeh chai', exampleVi: 'Rẽ trái ở đây.', exampleEn: 'Turn left here.' },
+      { vietnamese: 'Rẽ phải', english: 'Turn right', pronunciation: 'zeh fy', exampleVi: 'Rẽ phải sau ngân hàng.', exampleEn: 'Turn right after the bank.' },
+      { vietnamese: 'Gần', english: 'Near', pronunciation: 'guhn', exampleVi: 'Bưu điện ở gần đây.', exampleEn: 'The post office is nearby.' },
+      { vietnamese: 'Xa', english: 'Far', pronunciation: 'sah', exampleVi: 'Sân bay khá xa.', exampleEn: 'The airport is quite far.' },
+      { vietnamese: 'Đối diện', english: 'Opposite / across from', pronunciation: 'doy zee-un', exampleVi: 'Quán cà phê đối diện công viên.', exampleEn: 'The café is across from the park.' }
+    ]
+  },
+  {
+    id: 'workplace', title: 'At work', description: 'Practice common words for a workplace and a workday.',
+    words: [
+      { vietnamese: 'Văn phòng', english: 'Office', pronunciation: 'vuhn fohng', exampleVi: 'Tôi làm việc ở văn phòng.', exampleEn: 'I work in an office.' },
+      { vietnamese: 'Đồng nghiệp', english: 'Coworker', pronunciation: 'dawng ngee-up', exampleVi: 'Đồng nghiệp của tôi thân thiện.', exampleEn: 'My coworker is friendly.' },
+      { vietnamese: 'Cuộc họp', english: 'Meeting', pronunciation: 'koo-uhk hawp', exampleVi: 'Cuộc họp bắt đầu lúc chín giờ.', exampleEn: 'The meeting starts at nine.' },
+      { vietnamese: 'Dự án', english: 'Project', pronunciation: 'zoo-uh ahn', exampleVi: 'Dự án này rất thú vị.', exampleEn: 'This project is very interesting.' },
+      { vietnamese: 'Nghỉ giải lao', english: 'Take a break', pronunciation: 'nghee zye low', exampleVi: 'Chúng tôi nghỉ giải lao lúc mười giờ.', exampleEn: 'We take a break at ten.' },
+      { vietnamese: 'Tan làm', english: 'Finish work', pronunciation: 'tahn lam', exampleVi: 'Tôi tan làm lúc năm giờ.', exampleEn: 'I finish work at five.' }
+    ]
+  },
+  {
+    id: 'polite-phrases', title: 'Helpful polite phrases', description: 'Ask someone to repeat or explain something politely.',
+    words: [
+      { vietnamese: 'Bạn nói lại được không?', english: 'Could you say that again?', pronunciation: 'ban noy lie duhk khawng', exampleVi: 'Xin lỗi, bạn nói lại được không?', exampleEn: 'Sorry, could you say that again?' },
+      { vietnamese: 'Nói chậm thôi', english: 'Speak slowly, please', pronunciation: 'noy chahm thoy', exampleVi: 'Làm ơn nói chậm thôi.', exampleEn: 'Please speak slowly.' },
+      { vietnamese: 'Tôi hiểu', english: 'I understand', pronunciation: 'toy hew', exampleVi: 'Vâng, tôi hiểu rồi.', exampleEn: 'Yes, I understand now.' },
+      { vietnamese: 'Tôi không hiểu', english: 'I do not understand', pronunciation: 'toy khawng hew', exampleVi: 'Xin lỗi, tôi không hiểu.', exampleEn: 'Sorry, I do not understand.' },
+      { vietnamese: 'Bạn có thể giúp tôi không?', english: 'Can you help me?', pronunciation: 'ban gaw teh yoop toy khawng', exampleVi: 'Bạn có thể giúp tôi tìm đường không?', exampleEn: 'Can you help me find the way?' },
+      { vietnamese: 'Rất vui được gặp bạn', english: 'Nice to meet you', pronunciation: 'zuht voo-ee duhk gap ban', exampleVi: 'Rất vui được gặp bạn hôm nay.', exampleEn: 'It is nice to meet you today.' }
+    ]
+  },
+  {
+    id: 'appliances', title: 'Home appliances', description: 'Name a few useful appliances around the home.',
+    words: [
+      { vietnamese: 'Tủ lạnh', english: 'Refrigerator', pronunciation: 'too lahnh', exampleVi: 'Sữa ở trong tủ lạnh.', exampleEn: 'The milk is in the refrigerator.' },
+      { vietnamese: 'Bếp', english: 'Stove', pronunciation: 'bep', exampleVi: 'Nồi ở trên bếp.', exampleEn: 'The pot is on the stove.' },
+      { vietnamese: 'Máy giặt', english: 'Washing machine', pronunciation: 'my zaht', exampleVi: 'Máy giặt đang chạy.', exampleEn: 'The washing machine is running.' },
+      { vietnamese: 'Điều hòa', english: 'Air conditioner', pronunciation: 'dee-u hwah', exampleVi: 'Bật điều hòa, làm ơn.', exampleEn: 'Please turn on the air conditioner.' },
+      { vietnamese: 'Lò vi sóng', english: 'Microwave', pronunciation: 'law vee sawng', exampleVi: 'Tôi hâm nóng thức ăn bằng lò vi sóng.', exampleEn: 'I heat food in the microwave.' },
+      { vietnamese: 'Tivi', english: 'Television', pronunciation: 'tee-vee', exampleVi: 'Ông xem tivi buổi tối.', exampleEn: 'Grandpa watches television in the evening.' }
+    ]
+  },
+  {
+    id: 'rail-travel', title: 'Traveling by train', description: 'Use practical words for a train journey.',
+    words: [
+      { vietnamese: 'Tàu hỏa', english: 'Train', pronunciation: 'tow hwah', exampleVi: 'Tôi đi Huế bằng tàu hỏa.', exampleEn: 'I travel to Huế by train.' },
+      { vietnamese: 'Sân ga', english: 'Train platform', pronunciation: 'suhn gah', exampleVi: 'Tàu ở sân ga số hai.', exampleEn: 'The train is at platform two.' },
+      { vietnamese: 'Ghế ngồi', english: 'Seat', pronunciation: 'gheh ngoy', exampleVi: 'Ghế ngồi của tôi ở đây.', exampleEn: 'My seat is here.' },
+      { vietnamese: 'Khởi hành', english: 'Depart', pronunciation: 'khoy hahn', exampleVi: 'Tàu khởi hành lúc sáu giờ.', exampleEn: 'The train departs at six.' },
+      { vietnamese: 'Đến nơi', english: 'Arrive', pronunciation: 'den nuh-ee', exampleVi: 'Chúng tôi đến nơi vào buổi trưa.', exampleEn: 'We arrive around noon.' },
+      { vietnamese: 'Trễ', english: 'Late / delayed', pronunciation: 'cheh', exampleVi: 'Tàu hôm nay bị trễ.', exampleEn: 'The train is delayed today.' }
+    ]
+  },
+  {
+    id: 'weather-more', title: 'More weather words', description: 'Describe clouds, wind, and a stormy day.',
+    words: [
+      { vietnamese: 'Nhiều mây', english: 'Cloudy', pronunciation: 'nye-u may', exampleVi: 'Hôm nay trời nhiều mây.', exampleEn: 'It is cloudy today.' },
+      { vietnamese: 'Có gió', english: 'Windy', pronunciation: 'gaw zaw', exampleVi: 'Trời có gió ở ngoài biển.', exampleEn: 'It is windy by the sea.' },
+      { vietnamese: 'Cơn bão', english: 'Storm', pronunciation: 'kuhn bow', exampleVi: 'Cơn bão đến vào buổi tối.', exampleEn: 'The storm arrives in the evening.' },
+      { vietnamese: 'Sấm', english: 'Thunder', pronunciation: 'sahm', exampleVi: 'Tôi nghe thấy tiếng sấm.', exampleEn: 'I hear thunder.' },
+      { vietnamese: 'Chớp', english: 'Lightning', pronunciation: 'chuhp', exampleVi: 'Có chớp trên bầu trời.', exampleEn: 'There is lightning in the sky.' },
+      { vietnamese: 'Cầu vồng', english: 'Rainbow', pronunciation: 'kuh-ow vawng', exampleVi: 'Có cầu vồng sau cơn mưa.', exampleEn: 'There is a rainbow after the rain.' }
+    ]
+  },
+  {
+    id: 'wild-animals', title: 'Wild animals', description: 'Learn the names of a few animals you may see at a zoo.',
+    words: [
+      { vietnamese: 'Voi', english: 'Elephant', pronunciation: 'voy', exampleVi: 'Con voi rất to.', exampleEn: 'The elephant is very big.' },
+      { vietnamese: 'Hổ', english: 'Tiger', pronunciation: 'hoh', exampleVi: 'Con hổ đang ngủ.', exampleEn: 'The tiger is sleeping.' },
+      { vietnamese: 'Khỉ', english: 'Monkey', pronunciation: 'khee', exampleVi: 'Con khỉ ở trên cây.', exampleEn: 'The monkey is in the tree.' },
+      { vietnamese: 'Thỏ', english: 'Rabbit', pronunciation: 'thaw', exampleVi: 'Con thỏ ăn cà rốt.', exampleEn: 'The rabbit eats a carrot.' },
+      { vietnamese: 'Gấu', english: 'Bear', pronunciation: 'gow', exampleVi: 'Con gấu đang uống nước.', exampleEn: 'The bear is drinking water.' },
+      { vietnamese: 'Khỉ đột', english: 'Gorilla', pronunciation: 'khee duht', exampleVi: 'Khỉ đột sống trong rừng.', exampleEn: 'Gorillas live in the forest.' }
+    ]
+  },
+  {
+    id: 'garden', title: 'In the garden', description: 'Describe plants and simple gardening activities.',
+    words: [
+      { vietnamese: 'Khu vườn', english: 'Garden', pronunciation: 'khoo vuhn', exampleVi: 'Bà có một khu vườn nhỏ.', exampleEn: 'Grandma has a small garden.' },
+      { vietnamese: 'Cỏ', english: 'Grass', pronunciation: 'gaw', exampleVi: 'Cỏ xanh sau cơn mưa.', exampleEn: 'The grass is green after the rain.' },
+      { vietnamese: 'Lá', english: 'Leaf', pronunciation: 'lah', exampleVi: 'Chiếc lá rơi xuống đất.', exampleEn: 'The leaf falls to the ground.' },
+      { vietnamese: 'Hạt giống', english: 'Seed', pronunciation: 'haht zawng', exampleVi: 'Tôi trồng hạt giống trong vườn.', exampleEn: 'I plant seeds in the garden.' },
+      { vietnamese: 'Tưới cây', english: 'Water the plants', pronunciation: 'too-uh-ee guy', exampleVi: 'Em tưới cây mỗi sáng.', exampleEn: 'I water the plants every morning.' },
+      { vietnamese: 'Bông hồng', english: 'Rose', pronunciation: 'bawng hawng', exampleVi: 'Bông hồng màu đỏ.', exampleEn: 'The rose is red.' }
+    ]
+  },
+  {
+    id: 'flavors', title: 'Flavors and taste', description: 'Describe how food tastes with these useful words.',
+    words: [
+      { vietnamese: 'Ngọt', english: 'Sweet', pronunciation: 'ngawt', exampleVi: 'Xoài này rất ngọt.', exampleEn: 'This mango is very sweet.' },
+      { vietnamese: 'Chua', english: 'Sour', pronunciation: 'choo-uh', exampleVi: 'Quả chanh có vị chua.', exampleEn: 'Lemon tastes sour.' },
+      { vietnamese: 'Cay', english: 'Spicy', pronunciation: 'guy', exampleVi: 'Món này hơi cay.', exampleEn: 'This dish is a little spicy.' },
+      { vietnamese: 'Mặn', english: 'Salty', pronunciation: 'mahn', exampleVi: 'Canh hơi mặn.', exampleEn: 'The soup is a little salty.' },
+      { vietnamese: 'Đắng', english: 'Bitter', pronunciation: 'dahng', exampleVi: 'Cà phê đen hơi đắng.', exampleEn: 'Black coffee is a little bitter.' },
+      { vietnamese: 'Béo', english: 'Rich / creamy', pronunciation: 'beh-oh', exampleVi: 'Món này thơm và béo.', exampleEn: 'This dish is fragrant and rich.' }
+    ]
+  }
+];
+
+lessons.push(...expandedLessons);
+
 lessons.forEach((lesson) => {
   lesson.words.forEach((word) => {
     if (!vocabulary.some((item) => item.vietnamese === word.vietnamese)) {
@@ -359,11 +696,119 @@ const conversations = [
       { speaker: 'Linh', vi: 'Cảm ơn. Mời bạn ngồi.', pronunciation: 'kahm uhn. muh-ee ban ngoy.', en: 'Thank you. Please have a seat.' },
       { speaker: 'Alex', vi: 'Được. Cảm ơn bạn.', pronunciation: 'duhk. kahm uhn ban.', en: 'Okay. Thank you.' }
     ]
+  },
+  {
+    title: 'Buying fruit', setting: 'At a fruit stand',
+    lines: [
+      { speaker: 'Linh', vi: 'Bạn muốn mua trái cây gì?', pronunciation: 'ban moon moo-uh chai guy zee?', en: 'What fruit would you like to buy?' },
+      { speaker: 'Alex', vi: 'Tôi muốn mua xoài và chuối.', pronunciation: 'toy moon moo-uh swhy vah choo-oh-ee.', en: 'I would like to buy mangoes and bananas.' },
+      { speaker: 'Linh', vi: 'Bạn muốn bao nhiêu quả?', pronunciation: 'ban moon bow nyew kwah?', en: 'How many would you like?' },
+      { speaker: 'Alex', vi: 'Ba quả xoài, làm ơn.', pronunciation: 'bah kwah swhy, lam uhn.', en: 'Three mangoes, please.' }
+    ]
+  },
+  {
+    title: 'Shopping for clothes', setting: 'In a clothing shop',
+    lines: [
+      { speaker: 'Alex', vi: 'Áo sơ mi này có màu xanh không?', pronunciation: 'ow suh mee nai gaw mow sahng khawng?', en: 'Does this shirt come in blue?' },
+      { speaker: 'Linh', vi: 'Có. Bạn muốn thử không?', pronunciation: 'gaw. ban moon choo khawng?', en: 'Yes. Would you like to try it on?' },
+      { speaker: 'Alex', vi: 'Vâng, phòng thử đồ ở đâu?', pronunciation: 'vuhng, fohng choo daw uh dow?', en: 'Yes, where is the fitting room?' },
+      { speaker: 'Linh', vi: 'Ở bên phải, gần cửa.', pronunciation: 'uh ben fy, guhhn koo-uh.', en: 'On the right, near the door.' }
+    ]
+  },
+  {
+    title: 'In the classroom', setting: 'Asking a classmate for supplies',
+    lines: [
+      { speaker: 'Alex', vi: 'Bạn có bút chì không?', pronunciation: 'ban gaw boot chee khawng?', en: 'Do you have a pencil?' },
+      { speaker: 'Linh', vi: 'Có, đây là bút chì của tôi.', pronunciation: 'gaw, day lah boot chee kuh toy.', en: 'Yes, here is my pencil.' },
+      { speaker: 'Alex', vi: 'Cảm ơn. Tôi cần viết bài tập.', pronunciation: 'kahm uhn. toy kuhn vee-uht by tuh-p.', en: 'Thank you. I need to write my homework.' },
+      { speaker: 'Linh', vi: 'Không có gì!', pronunciation: 'khawng gaw zee!', en: 'You are welcome!' }
+    ]
+  },
+  {
+    title: 'At the library', setting: 'Finding a book',
+    lines: [
+      { speaker: 'Alex', vi: 'Xin lỗi, sách tiếng Việt ở đâu?', pronunciation: 'sin loy, sahk tee-uhng vee-uht uh dow?', en: 'Excuse me, where are the Vietnamese books?' },
+      { speaker: 'Linh', vi: 'Ở trên tầng hai.', pronunciation: 'uh chun tahng high.', en: 'They are on the second floor.' },
+      { speaker: 'Alex', vi: 'Tôi có thể mượn sách không?', pronunciation: 'toy gaw teh muh-uhn sahk khawng?', en: 'Can I borrow a book?' },
+      { speaker: 'Linh', vi: 'Có, bạn cần thẻ thư viện.', pronunciation: 'gaw, ban kuhn theh thoo vee-un.', en: 'Yes, you need a library card.' }
+    ]
+  },
+  {
+    title: 'Talking about hobbies', setting: 'Getting to know a new friend',
+    lines: [
+      { speaker: 'Linh', vi: 'Bạn thích làm gì vào cuối tuần?', pronunciation: 'ban thik lam zee vah-oh koo-ee tuhn?', en: 'What do you like to do on weekends?' },
+      { speaker: 'Alex', vi: 'Tôi thích đọc sách và chụp ảnh.', pronunciation: 'toy thik dawk sahk vah choop ahn.', en: 'I like reading and taking photos.' },
+      { speaker: 'Linh', vi: 'Bạn có thích xem phim không?', pronunciation: 'ban gaw thik sem feem khawng?', en: 'Do you like watching movies?' },
+      { speaker: 'Alex', vi: 'Có, tôi thường xem phim ở nhà.', pronunciation: 'gaw, toy thuh-uhng sem feem uh nya.', en: 'Yes, I usually watch movies at home.' }
+    ]
+  },
+  {
+    title: 'Playing sports', setting: 'Making plans to exercise',
+    lines: [
+      { speaker: 'Alex', vi: 'Bạn có muốn chơi cầu lông không?', pronunciation: 'ban gaw moon chuh-ee kuh-ow lawng khawng?', en: 'Would you like to play badminton?' },
+      { speaker: 'Linh', vi: 'Có, chúng ta chơi ở đâu?', pronunciation: 'gaw, choong tah chuh-ee uh dow?', en: 'Yes, where shall we play?' },
+      { speaker: 'Alex', vi: 'Ở công viên, lúc bốn giờ.', pronunciation: 'uh kawng vee-un, look bohn zuh.', en: 'At the park, at four o’clock.' },
+      { speaker: 'Linh', vi: 'Được, hẹn gặp bạn ở đó.', pronunciation: 'duhk, hen gap ban uh daw.', en: 'Sure, see you there.' }
+    ]
+  },
+  {
+    title: 'Using the internet', setting: 'Asking for the Wi-Fi password',
+    lines: [
+      { speaker: 'Alex', vi: 'Xin lỗi, ở đây có Internet không?', pronunciation: 'sin loy, uh day gaw in-ter-net khawng?', en: 'Excuse me, is there internet here?' },
+      { speaker: 'Linh', vi: 'Có, bạn cần mật khẩu Wi-Fi không?', pronunciation: 'gaw, ban kuhn maht khow why-fy khawng?', en: 'Yes, do you need the Wi-Fi password?' },
+      { speaker: 'Alex', vi: 'Vâng, làm ơn.', pronunciation: 'vuhng, lam uhn.', en: 'Yes, please.' },
+      { speaker: 'Linh', vi: 'Tôi viết mật khẩu ở đây nhé.', pronunciation: 'toy vee-uht maht khow uh day nyeh.', en: 'I will write the password here.' }
+    ]
+  },
+  {
+    title: 'At the train station', setting: 'Checking a departure',
+    lines: [
+      { speaker: 'Alex', vi: 'Tàu đi Hà Nội khởi hành lúc mấy giờ?', pronunciation: 'tow dee hah noy khoy hahn look may zuh?', en: 'What time does the train to Hà Nội depart?' },
+      { speaker: 'Linh', vi: 'Tàu khởi hành lúc chín giờ.', pronunciation: 'tow khoy hahn look cheen zuh.', en: 'The train departs at nine.' },
+      { speaker: 'Alex', vi: 'Sân ga ở đâu?', pronunciation: 'suhn gah uh dow?', en: 'Where is the platform?' },
+      { speaker: 'Linh', vi: 'Sân ga số ba. Đi thẳng rồi rẽ trái.', pronunciation: 'suhn gah soh bah. dee thahng roy zeh chai.', en: 'Platform three. Go straight and turn left.' }
+    ]
+  },
+  {
+    title: 'At the beach', setting: 'Planning a swim',
+    lines: [
+      { speaker: 'Linh', vi: 'Bạn có muốn bơi không?', pronunciation: 'ban gaw moon buh-ee khawng?', en: 'Would you like to swim?' },
+      { speaker: 'Alex', vi: 'Có, biển hôm nay đẹp quá!', pronunciation: 'gaw, bee-un hohm nai dep kwah!', en: 'Yes, the sea is so beautiful today!' },
+      { speaker: 'Linh', vi: 'Bạn có mang áo tắm không?', pronunciation: 'ban gaw mahng ow tahm khawng?', en: 'Did you bring a swimsuit?' },
+      { speaker: 'Alex', vi: 'Có. Tôi để khăn tắm trong túi.', pronunciation: 'gaw. toy deh kahn tahm chuhng too-ee.', en: 'Yes. I put a towel in my bag.' }
+    ]
+  },
+  {
+    title: 'Choosing a meal', setting: 'At lunch with a friend',
+    lines: [
+      { speaker: 'Alex', vi: 'Món này có cay không?', pronunciation: 'mawn nai gaw guy khawng?', en: 'Is this dish spicy?' },
+      { speaker: 'Linh', vi: 'Hơi cay, nhưng rất ngon.', pronunciation: 'huh-ee guy, nyung zuht ngon.', en: 'A little spicy, but very delicious.' },
+      { speaker: 'Alex', vi: 'Tôi thích món ăn ngọt hơn.', pronunciation: 'toy thik mawn uhn ngawt huhn.', en: 'I prefer sweeter food.' },
+      { speaker: 'Linh', vi: 'Vậy bạn thử món này nhé.', pronunciation: 'vuhy ban choo mawn nai nyeh.', en: 'Then try this dish.' }
+    ]
+  },
+  {
+    title: 'Meeting a coworker', setting: 'At the office',
+    lines: [
+      { speaker: 'Linh', vi: 'Xin chào, bạn làm việc ở đây à?', pronunciation: 'sin chow, ban lam vee-uht uh day ah?', en: 'Hello, do you work here?' },
+      { speaker: 'Alex', vi: 'Vâng, tôi là nhân viên mới.', pronunciation: 'vuhng, toy lah nyuhn vee-un muh-ee.', en: 'Yes, I am a new employee.' },
+      { speaker: 'Linh', vi: 'Rất vui được gặp bạn. Tôi là Linh.', pronunciation: 'zuht voo-ee duhk gap ban. toy lah Linh.', en: 'Nice to meet you. I am Linh.' },
+      { speaker: 'Alex', vi: 'Rất vui được gặp bạn nữa.', pronunciation: 'zuht voo-ee duhk gap ban nuh-uh.', en: 'Nice to meet you too.' }
+    ]
+  },
+  {
+    title: 'Asking someone to repeat', setting: 'Practicing Vietnamese together',
+    lines: [
+      { speaker: 'Linh', vi: 'Bạn muốn đi đâu vào ngày mai?', pronunciation: 'ban moon dee dow vah-oh ngai my?', en: 'Where would you like to go tomorrow?' },
+      { speaker: 'Alex', vi: 'Xin lỗi, bạn nói lại được không?', pronunciation: 'sin loy, ban noy lie duhk khawng?', en: 'Sorry, could you say that again?' },
+      { speaker: 'Linh', vi: 'Bạn muốn đi đâu vào ngày mai?', pronunciation: 'ban moon dee dow vah-oh ngai my?', en: 'Where would you like to go tomorrow?' },
+      { speaker: 'Alex', vi: 'Tôi muốn đi công viên.', pronunciation: 'toy moon dee kawng vee-un.', en: 'I would like to go to the park.' }
+    ]
   }
 ];
 
 const STORAGE_KEY = 'xin-chao-progress-v1';
-const QUIZ_LENGTH = 10;
+const QUIZ_LENGTH = 20;
 const defaultProgress = { known: [], quizzes: 0, bestScore: null, bestScoreLength: QUIZ_LENGTH, streak: 0, lastPractice: null };
 let cardIndex = 0;
 let quizQuestions = [];
