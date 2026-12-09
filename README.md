@@ -14,7 +14,7 @@ This is an early project folder. The specific requirements and design have not b
 
 ## Vietnamese learning app
 
-The current implementation is a beginner-friendly web app for learning Vietnamese. It includes 50 themed lessons, 304 vocabulary words and flashcards, 20-question quizzes with typed or multiple-choice answers drawn from the full vocabulary, 25 mini-conversations, Vietnamese speech audio, and progress saved in the browser.
+The current implementation is a beginner-friendly web app for learning Vietnamese. It includes 50 themed lessons, 1,000 vocabulary words and flashcards, 20-question quizzes drawn from the full vocabulary, 25 mini-conversations, Vietnamese speech audio, and progress saved in the browser. The vocabulary deck also includes number practice from 11 to 706.
 
 ### Open the app online
 
@@ -26,4 +26,4 @@ The Lessons view covers greetings, introductions, numbers, food, family, everyda
 
 On Windows, double-click `start-app.vbs` to open the app in your default browser. It opens directly from the folder and does not leave a console window running. `start-app.bat` is also available as a launcher.
 
-Speaker buttons play Vietnamese audio from Google Translate's text-to-speech service, so an internet connection is required and the selected Vietnamese phrase is sent to Google to generate its audio. Learning progress is stored in the browser's local storage and is not synced between devices. Pronunciation spellings are approximate guides; Vietnamese tones and regional accents may differ. Legacy eSpeak NG files remain in `vendor/espeakng` but are no longer loaded by the app; see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+Speaker buttons try Google Translate's Vietnamese text-to-speech service first, then fall back to your browser's speech voice if the audio cannot play. Google audio requires internet and sends the selected Vietnamese phrase to Google; browser fallback quality depends on installed voices, and a Vietnamese voice may need to be installed in your browser or operating system. Learning progress is stored in the browser's local storage and is not synced between devices. Pronunciation spellings are approximate guides; Vietnamese tones and regional accents may differ. Legacy eSpeak NG files remain in `vendor/espeakng` but are no longer loaded by the app; see `LICENSE` and `THIRD_PARTY_NOTICES.md`.

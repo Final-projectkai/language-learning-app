@@ -29,7 +29,7 @@ const lessons = [
     ]
   },
   {
-    id: 'numbers', title: 'Numbers', description: 'Count from one to ten. Try saying each number out loud.',
+    id: 'numbers', title: 'Numbers', description: 'Practice the first ten numbers here; the full flashcard deck continues counting from 11 to 706.',
     words: [
       { vietnamese: 'Một', english: 'One (1)', pronunciation: 'moht', exampleVi: 'Tôi có một quả cam.', exampleEn: 'I have one orange.' },
       { vietnamese: 'Hai', english: 'Two (2)', pronunciation: 'high', exampleVi: 'Tôi có hai quyển sách.', exampleEn: 'I have two books.' },
@@ -575,6 +575,78 @@ lessons.forEach((lesson) => {
   });
 });
 
+const TARGET_VOCABULARY_SIZE = 1000;
+const numberDigits = ['', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
+const numberPronunciations = {
+  một: 'moht', hai: 'high', ba: 'bah', bốn: 'bohn', năm: 'nahm',
+  sáu: 'sow', bảy: 'buy', tám: 'tahm', chín: 'cheen',
+  mười: 'muh-ee', mươi: 'muh-ee', lăm: 'lahm', mốt: 'moht',
+  tư: 'tuh', trăm: 'chahm', lẻ: 'leh'
+};
+const englishNumberDigits = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+  'seventeen', 'eighteen', 'nineteen'
+];
+const englishNumberTens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+function numberUnderOneHundred(value) {
+  if (value < 20) return englishNumberDigits[value];
+  const tens = englishNumberTens[Math.floor(value / 10)];
+  return value % 10 ? `${tens}-${englishNumberDigits[value % 10]}` : tens;
+}
+
+function englishNumberName(value) {
+  if (value < 100) return numberUnderOneHundred(value);
+  const hundreds = englishNumberDigits[Math.floor(value / 100)];
+  const remainder = value % 100;
+  return remainder ? `${hundreds} hundred and ${numberUnderOneHundred(remainder)}` : `${hundreds} hundred`;
+}
+
+function vietnameseNumberUnderOneHundred(value) {
+  if (value < 10) return numberDigits[value];
+  if (value < 20) return `mười ${value === 15 ? 'lăm' : numberDigits[value - 10]}`;
+  const tens = numberDigits[Math.floor(value / 10)];
+  const ones = value % 10;
+  const finalDigit = ones === 1 ? 'mốt' : ones === 4 ? 'tư' : ones === 5 ? 'lăm' : numberDigits[ones];
+  return ones ? `${tens} mươi ${finalDigit}` : `${tens} mươi`;
+}
+
+function vietnameseNumberName(value) {
+  if (value < 100) return vietnameseNumberUnderOneHundred(value);
+  const hundreds = numberDigits[Math.floor(value / 100)];
+  const remainder = value % 100;
+  if (remainder === 0) return `${hundreds} trăm`;
+  const ending = remainder < 10
+    ? `lẻ ${numberDigits[remainder]}`
+    : vietnameseNumberUnderOneHundred(remainder);
+  return `${hundreds} trăm ${ending}`;
+}
+
+if (vocabulary.length > TARGET_VOCABULARY_SIZE) {
+  throw new Error(`Vocabulary already exceeds the ${TARGET_VOCABULARY_SIZE}-card limit.`);
+}
+
+const existingVietnameseWords = new Set(vocabulary.map((word) => word.vietnamese));
+for (let value = 11; value <= 999 && vocabulary.length < TARGET_VOCABULARY_SIZE; value += 1) {
+  const vietnamese = vietnameseNumberName(value);
+  if (existingVietnameseWords.has(vietnamese)) continue;
+  const english = englishNumberName(value);
+  vocabulary.push({
+    vietnamese,
+    english,
+    pronunciation: vietnamese.split(' ').map((syllable) => numberPronunciations[syllable]).join(' '),
+    exampleVi: `Có ${vietnamese} quyển sách.`,
+    exampleEn: `There are ${english} books.`,
+    category: 'Numbers'
+  });
+  existingVietnameseWords.add(vietnamese);
+}
+
+if (vocabulary.length !== TARGET_VOCABULARY_SIZE) {
+  throw new Error(`Expected ${TARGET_VOCABULARY_SIZE} vocabulary cards, found ${vocabulary.length}.`);
+}
+
 const conversations = [
   {
     title: 'Meeting someone', setting: 'A friendly hello',
@@ -906,10 +978,20 @@ function renderVocabulary() {
     </article>
   `).join('');
   const allWords = vocabulary.map((word, index) => ({ word, index }));
+  const query = normalizeSearchText(document.querySelector('#vocabulary-search').value);
+  const filteredWords = query
+    ? allWords.filter(({ word }) => normalizeSearchText(`${word.vietnamese} ${word.english} ${word.category}`).includes(query))
+    : allWords;
   document.querySelector('#word-list').innerHTML = renderCards(allWords.slice(0, 8));
-  document.querySelector('#all-word-list').innerHTML = renderCards(allWords);
-  document.querySelector('#vocabulary-count').textContent = `${vocabulary.length} words`;
+  document.querySelector('#all-word-list').innerHTML = renderCards(filteredWords) || '<p class="search-empty">No words found. Try a different search.</p>';
+  document.querySelector('#vocabulary-count').textContent = query
+    ? `${filteredWords.length} of ${vocabulary.length} words`
+    : `${vocabulary.length} words`;
   document.querySelector('#browse-vocabulary-link').innerHTML = `Browse all ${vocabulary.length} words <span aria-hidden="true">→</span>`;
+}
+
+function normalizeSearchText(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase();
 }
 
 function renderLessons() {
@@ -1029,9 +1111,51 @@ function moveCard(direction) {
   renderFlashcard();
 }
 
+let browserSpeechRequestId = 0;
+
+function useBrowserSpeech(text, requestId) {
+  if (requestId !== speechRequestId || browserSpeechRequestId === requestId) return;
+  browserSpeechRequestId = requestId;
+  window.clearTimeout(speechTimeout);
+  if (activeSpeechAudio) {
+    activeSpeechAudio.pause();
+    activeSpeechAudio.removeAttribute('src');
+    activeSpeechAudio.load();
+    activeSpeechAudio = null;
+  }
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance !== 'function') {
+    showToast('Vietnamese speech is unavailable in this browser.');
+    return;
+  }
+
+  const voices = window.speechSynthesis.getVoices();
+  const vietnameseVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith('vi'));
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'vi-VN';
+  if (vietnameseVoice) utterance.voice = vietnameseVoice;
+  utterance.onstart = () => {
+    if (requestId === speechRequestId) {
+      showToast(vietnameseVoice ? 'Playing Vietnamese pronunciation.' : 'Using your browser voice; pronunciation may vary.');
+    }
+  };
+  utterance.onerror = () => {
+    if (requestId === speechRequestId) showToast('Could not play speech. Check your browser sound settings.');
+  };
+
+  try {
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utterance);
+    showToast(vietnameseVoice ? 'Playing Vietnamese pronunciation.' : 'Starting your browser voice…');
+  } catch (error) {
+    console.error('Browser speech synthesis could not start.', error);
+    showToast('Could not play speech. Check your browser sound settings.');
+  }
+}
+
 function speak(text) {
   const requestId = ++speechRequestId;
   window.clearTimeout(speechTimeout);
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   if (activeSpeechAudio) {
     activeSpeechAudio.pause();
     activeSpeechAudio.removeAttribute('src');
@@ -1057,25 +1181,19 @@ function speak(text) {
     }, { once: true });
     audio.addEventListener('error', () => {
       if (requestId !== speechRequestId) return;
-      window.clearTimeout(speechTimeout);
-      activeSpeechAudio = null;
       console.error('Vietnamese speech audio could not be loaded.', audio.error);
-      showToast('Vietnamese voice could not load. Check your internet connection and try again.');
+      useBrowserSpeech(text, requestId);
     }, { once: true });
 
     showToast('Loading Vietnamese pronunciation…');
     speechTimeout = window.setTimeout(() => {
       if (requestId !== speechRequestId) return;
-      audio.pause();
-      activeSpeechAudio = null;
-      showToast('Vietnamese voice is taking too long to load. Check your internet connection and try again.');
+      useBrowserSpeech(text, requestId);
     }, 20000);
     audio.play().catch((error) => {
       if (requestId !== speechRequestId) return;
-      window.clearTimeout(speechTimeout);
-      activeSpeechAudio = null;
       console.error('Vietnamese speech audio could not play.', error);
-      showToast('Vietnamese voice could not play. Check your internet connection and try again.');
+      useBrowserSpeech(text, requestId);
     });
   } catch (error) {
     console.error('Could not start Vietnamese speech audio.', error);
@@ -1174,6 +1292,7 @@ function finishQuiz() {
 
 document.querySelectorAll('.nav-link').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
 document.querySelectorAll('[data-go]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.go)));
+document.querySelector('#vocabulary-search').addEventListener('input', renderVocabulary);
 ['#word-list', '#all-word-list'].forEach((selector) => document.querySelector(selector).addEventListener('click', (event) => {
   const button = event.target.closest('[data-speak]');
   if (button) speak(vocabulary[Number(button.dataset.speak)].vietnamese);
