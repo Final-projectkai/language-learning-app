@@ -16,6 +16,10 @@ This is an early project folder. The specific requirements and design have not b
 
 The current implementation is a beginner-friendly web app for learning Vietnamese. It includes 20 themed lessons, 122 vocabulary flashcards, ten-question quizzes with typed or multiple-choice answers, 13 mini-conversations, Vietnamese speech audio, and progress saved in the browser.
 
+### Open the app online
+
+Visit the [Vietnamese Learning App](https://final-projectkai.github.io/language-learning-app/open-app/). The `open-app` folder provides a shortcut to the app, and GitHub Pages publishes the site when changes are pushed to `main` or the project branch.
+
 The Lessons view covers greetings, introductions, numbers, food, family, everyday expressions, colors, days, weather, places, transportation, shopping, actions, feelings, restaurants, hotels, home, nature, daily routines, and health. Each vocabulary item includes its English meaning, an approximate pronunciation guide, and an example sentence. Quiz answers ignore letter case and extra whitespace while preserving Vietnamese accents.
 
 ### Run locally
