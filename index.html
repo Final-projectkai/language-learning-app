@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f3f7fc">
     <title>Xin Chào — Learn Vietnamese Step by Step</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="app.js?v=86314c1" defer></script>
+    <script src="app.js?v=vi-voice-fallback-2" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -115,13 +115,13 @@
         <section class="view" id="vocabulary-view" aria-labelledby="vocabulary-page-title" hidden>
           <div class="page-heading"><p class="eyebrow">YOUR GROWING WORD BANK</p><h1 id="vocabulary-page-title">Vietnamese vocabulary</h1><p id="vocabulary-count">0 words</p></div>
           <div class="word-search"><label for="vocabulary-search">Find a word</label><input id="vocabulary-search" type="search" placeholder="Search Vietnamese, English, or category"></div>
-          <p class="pronunciation-note"><span aria-hidden="true">♪</span> Each word includes its meaning and a simple pronunciation guide. Tap the speaker for audio; your browser voice is the fallback.</p>
+          <p class="pronunciation-note"><span aria-hidden="true">♪</span> Each word includes its meaning and a simple pronunciation guide. Browser fallback uses a Vietnamese voice only, never an English voice.</p>
           <div class="word-grid" id="all-word-list"></div>
         </section>
 
         <section class="view" id="lessons-view" aria-labelledby="lessons-page-title" hidden>
           <div class="page-heading"><p class="eyebrow">YOUR BEGINNER COURSE</p><h1 id="lessons-page-title">Vietnamese lessons</h1><p>Learn a few useful words at a time. Every phrase includes an example you can use.</p></div>
-          <p class="pronunciation-note"><span aria-hidden="true">♪</span> Pronunciation guides are simple approximations. Tap a speaker for audio; online Vietnamese audio needs internet, with your browser voice as a fallback.</p>
+          <p class="pronunciation-note"><span aria-hidden="true">♪</span> Pronunciation guides are simple approximations. Online audio needs internet; browser fallback requires an installed Vietnamese voice.</p>
           <div class="lesson-list" id="lesson-list"></div>
         </section>
 

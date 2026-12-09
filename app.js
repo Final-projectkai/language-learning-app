@@ -1130,12 +1130,17 @@ function useBrowserSpeech(text, requestId) {
 
   const voices = window.speechSynthesis.getVoices();
   const vietnameseVoice = voices.find((voice) => voice.lang.toLowerCase().startsWith('vi'));
+  if (!vietnameseVoice) {
+    showToast('Online audio failed and no Vietnamese browser voice is installed.');
+    return;
+  }
+
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'vi-VN';
-  if (vietnameseVoice) utterance.voice = vietnameseVoice;
+  utterance.voice = vietnameseVoice;
   utterance.onstart = () => {
     if (requestId === speechRequestId) {
-      showToast(vietnameseVoice ? 'Playing Vietnamese pronunciation.' : 'Using your browser voice; pronunciation may vary.');
+      showToast('Playing Vietnamese pronunciation.');
     }
   };
   utterance.onerror = () => {
@@ -1145,7 +1150,7 @@ function useBrowserSpeech(text, requestId) {
   try {
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
-    showToast(vietnameseVoice ? 'Playing Vietnamese pronunciation.' : 'Starting your browser voice…');
+    showToast('Playing Vietnamese pronunciation.');
   } catch (error) {
     console.error('Browser speech synthesis could not start.', error);
     showToast('Could not play speech. Check your browser sound settings.');
